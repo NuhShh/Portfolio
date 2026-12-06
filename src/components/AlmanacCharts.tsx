@@ -2,6 +2,8 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import type { ChartSeriesPoint, ConfusionMatrixData } from "@/data/portfolio";
+import { useLanguage } from "@/components/LanguageProvider";
+import { UI_COPY } from "@/data/i18n";
 
 function useChartInView() {
   const ref = useRef<HTMLElement | null>(null);
@@ -356,6 +358,9 @@ export function AlmanacSeriesBarChart({
 }
 
 export function ConfusionMatrixBlock({ data }: { data: ConfusionMatrixData }) {
+  const { lang } = useLanguage();
+  const t = UI_COPY[lang].detail;
+
   const renderMatrix = (
     heading: string,
     values: [number, number, number, number],
@@ -368,25 +373,33 @@ export function ConfusionMatrixBlock({ data }: { data: ConfusionMatrixData }) {
         <table className="cm-table">
           <thead>
             <tr>
-              <th scope="col">Actual / Predicted</th>
+              <th scope="col">{t.cmCorner}</th>
               <th scope="col" className="num">
-                Pred: {data.labels[0]}
+                {t.cmPredPrefix} {data.labels[0]}
               </th>
               <th scope="col" className="num">
-                Pred: {data.labels[1]}
+                {t.cmPredPrefix} {data.labels[1]}
               </th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Actual: {data.labels[0]}</td>
+              <td>
+                {t.cmActualPrefix} {data.labels[0]}
+              </td>
               <td className="num cm-cell">{tn} (TN)</td>
               <td className="num cm-cell cm-muted">{fp} (FP)</td>
             </tr>
             <tr>
-              <td>Actual: {data.labels[1]}</td>
+              <td>
+                {t.cmActualPrefix} {data.labels[1]}
+              </td>
               <td className="num cm-cell cm-muted">{fn} (FN)</td>
-              <td className={accentFinal ? "num cm-cell cm-accent" : "num cm-cell"}>
+              <td
+                className={
+                  accentFinal ? "num cm-cell cm-accent" : "num cm-cell"
+                }
+              >
                 {tp} (TP)
               </td>
             </tr>
@@ -405,9 +418,8 @@ export function ConfusionMatrixBlock({ data }: { data: ConfusionMatrixData }) {
         </div>
       </div>
       <div className="cm-grid">
-        {data.baseline &&
-          renderMatrix("Baseline (validation)", data.baseline, false)}
-        {renderMatrix("Tuned model (validation)", data.final, true)}
+        {data.baseline && renderMatrix(t.cmBaseline, data.baseline, false)}
+        {renderMatrix(t.cmFinal, data.final, true)}
       </div>
     </div>
   );

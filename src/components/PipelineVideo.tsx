@@ -2,6 +2,8 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
+import { useLanguage } from "@/components/LanguageProvider";
+import { UI_COPY } from "@/data/i18n";
 
 interface PipelineStageItem {
   stage: string;
@@ -53,6 +55,8 @@ export function PipelineVideo({
   const [reducedMotion, setReducedMotion] = useState(false);
   const [activeStage, setActiveStage] = useState(0);
   const [progress, setProgress] = useState(0);
+  const { lang } = useLanguage();
+  const t = UI_COPY[lang].detail;
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -145,12 +149,12 @@ export function PipelineVideo({
               {userPaused ? (
                 <>
                   <Play size={16} aria-hidden="true" />
-                  <span>Play</span>
+                  <span>{t.play}</span>
                 </>
               ) : (
                 <>
                   <Pause size={16} aria-hidden="true" />
-                  <span>Pause</span>
+                  <span>{t.pause}</span>
                 </>
               )}
             </button>

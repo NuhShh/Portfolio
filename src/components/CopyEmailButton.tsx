@@ -2,6 +2,8 @@
 
 import React, { useState } from "react";
 import { Check, Copy } from "lucide-react";
+import { useLanguage } from "@/components/LanguageProvider";
+import { UI_COPY } from "@/data/i18n";
 
 interface CopyEmailButtonProps {
   email: string;
@@ -13,6 +15,8 @@ export function CopyEmailButton({
   variant = "button",
 }: CopyEmailButtonProps) {
   const [copied, setCopied] = useState(false);
+  const { lang } = useLanguage();
+  const t = UI_COPY[lang].hero;
 
   const handleCopy = async () => {
     try {
@@ -42,17 +46,17 @@ export function CopyEmailButton({
         type="button"
         onClick={handleCopy}
         className={`copy-chip ${copied ? "copy-chip--copied" : ""}`}
-        aria-label={copied ? "Email copied to clipboard" : `Copy ${email}`}
+        aria-label={copied ? t.emailCopied : `${t.copyEmail}: ${email}`}
       >
         {copied ? (
           <>
             <Check size={13} aria-hidden="true" />
-            <span>Copied</span>
+            <span>{t.copiedShort}</span>
           </>
         ) : (
           <>
             <Copy size={13} aria-hidden="true" />
-            <span>Copy</span>
+            <span>{t.copyShort}</span>
           </>
         )}
       </button>
@@ -69,12 +73,12 @@ export function CopyEmailButton({
       {copied ? (
         <>
           <Check size={16} aria-hidden="true" />
-          <span>Email copied</span>
+          <span>{t.emailCopied}</span>
         </>
       ) : (
         <>
           <Copy size={16} aria-hidden="true" />
-          <span>Copy email</span>
+          <span>{t.copyEmail}</span>
         </>
       )}
     </button>

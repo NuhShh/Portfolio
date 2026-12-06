@@ -3,17 +3,21 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { PROFILE } from "@/data/portfolio";
+import { UI_COPY } from "@/data/i18n";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
+import { useLanguage } from "@/components/LanguageProvider";
 
-const NAV_ITEMS = [
-  { id: "projects", label: "Projects" },
-  { id: "experience", label: "Experience" },
-  { id: "education", label: "Education" },
-  { id: "certifications", label: "Certifications" },
-  { id: "contact", label: "Contact" },
+const NAV_IDS = [
+  "projects",
+  "experience",
+  "education",
+  "certifications",
+  "contact",
 ] as const;
 
 export function Masthead({ isDetail = false }: { isDetail?: boolean }) {
+  const { lang, setLang } = useLanguage();
+  const ui = UI_COPY[lang];
   const [activeId, setActiveId] = useState<string>("");
   const [readProgress, setReadProgress] = useState<number>(0);
 
@@ -48,7 +52,6 @@ export function Masthead({ isDetail = false }: { isDetail?: boolean }) {
       };
     }
 
-    // Home page scroll-spy
     const sectionIds = [
       "projects",
       "experience",
@@ -121,21 +124,47 @@ export function Masthead({ isDetail = false }: { isDetail?: boolean }) {
         >
           <span>{PROFILE.name}</span>
         </Link>
-        <nav className="masthead__nav" aria-label="Primary navigation">
-          {NAV_ITEMS.map((item) => {
-            const isActive = !isDetail && activeId === item.id;
-            return (
-              <Link
-                key={item.id}
-                href={isDetail ? `/#${item.id}` : `#${item.id}`}
-                className={`masthead__link ${isActive ? "masthead__link--active" : ""}`}
-                aria-current={isActive ? "location" : undefined}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
+
+        <div className="masthead__right">
+          <nav className="masthead__nav" aria-label="Primary navigation">
+            {NAV_IDS.map((id) => {
+              const isActive = !isDetail && activeId === id;
+              return (
+                <Link
+                  key={id}
+                  href={isDetail ? `/#${id}` : `#${id}`}
+                  className={`masthead__link ${isActive ? "masthead__link--active" : ""}`}
+                  aria-current={isActive ? "location" : undefined}
+                >
+                  {ui.nav[id]}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div
+            className="lang-toggle"
+            role="group"
+            aria-label="Language switcher"
+          >
+            <button
+              type="button"
+              onClick={() => setLang("en")}
+              className={`lang-toggle__btn ${lang === "en" ? "lang-toggle__btn--active" : ""}`}
+              aria-pressed={lang === "en"}
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              onClick={() => setLang("id")}
+              className={`lang-toggle__btn ${lang === "id" ? "lang-toggle__btn--active" : ""}`}
+              aria-pressed={lang === "id"}
+            >
+              ID
+            </button>
+          </div>
+        </div>
       </div>
 
       {isDetail && (
@@ -151,28 +180,27 @@ export function Masthead({ isDetail = false }: { isDetail?: boolean }) {
 }
 
 export function LetterFooter() {
+  const { lang } = useLanguage();
+  const t = UI_COPY[lang].footer;
+
   return (
     <footer id="contact" className="footer">
       <div className="container footer__inner">
         <div className="footer__close">
-          <h2 className="footer__heading">Contact</h2>
-          <p className="footer__note">
-            Based in Semarang, Central Java, Indonesia. Feel free to reach out
-            via email or LinkedIn regarding data science opportunities or
-            project discussions.
-          </p>
+          <h2 className="footer__heading">{t.contactHeading}</h2>
+          <p className="footer__note">{t.contactNote}</p>
         </div>
 
         <dl className="footer__contacts">
           <div className="footer__contact-row">
-            <dt>Email</dt>
+            <dt>{t.emailLabel}</dt>
             <dd className="footer__contact-value">
               <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
               <CopyEmailButton email={PROFILE.email} variant="inline" />
             </dd>
           </div>
           <div className="footer__contact-row">
-            <dt>Phone / WhatsApp</dt>
+            <dt>{t.phoneLabel}</dt>
             <dd>
               <a
                 href={PROFILE.phoneHref}
