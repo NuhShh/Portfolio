@@ -110,24 +110,24 @@ export const UI_COPY: Record<Language, UiCopy> = {
       metaLanguagesVal: "Indonesian (Native), English (B2 EPrT)",
     },
     sections: {
-      projectsTitle: "Selected Projects",
+      projectsTitle: "Selected projects",
       projectsLead:
-        "Four end-to-end projects covering churn prediction, image classification, model optimization, and RAG evaluation.",
+        "Four projects with baseline comparisons: churn prediction, image classification, CPU NLP deployment, and RAG evaluation.",
       viewDetails: "View details",
-      experienceTitle: "Work Experience",
+      experienceTitle: "Work experience",
       experienceLead:
-        "Clinical web systems, structured data validation, and healthcare content workflows.",
+        "Hospital web systems, clinical data validation, and healthcare education content.",
       educationTitle: "Education",
       educationLead:
-        "Computer Science degree and Data Science & Machine Learning bootcamp training.",
+        "Informatics degree from Telkom University and a Data Science & ML bootcamp.",
       honorsTitle: "Honors",
-      honorsLead: "Peer-reviewed conference research and presentation.",
-      skillsTitle: "Technical Skills",
+      honorsLead: "Published and presented research at an IEEE-affiliated conference.",
+      skillsTitle: "Technical skills",
       skillsLead:
-        "Languages, libraries, databases, and visualization tools used across data analysis and machine learning projects.",
+        "Tools, languages, and databases I use in analytics and ML projects.",
       certificationsTitle: "Certifications",
       certificationsLead:
-        "Completed training and certifications in data analysis, SQL, Power BI, and AI fundamentals.",
+        "Completed courses in data analysis, SQL, Power BI, and AI fundamentals.",
       certYear: "Year",
       certName: "Certification",
       certIssuer: "Issuer",
@@ -136,12 +136,12 @@ export const UI_COPY: Record<Language, UiCopy> = {
     },
     detail: {
       allProjects: "All projects",
-      problemTitle: "Problem & Dataset",
+      problemTitle: "Problem and dataset",
       primaryMetricPrefix: "Primary metric:",
-      resultsTitle: "Baseline vs. Final Results",
-      conclusionTitle: "Conclusion & Impact",
-      conclusionLead: "Key outcome and practical trade-off.",
-      keyTradeOff: "Key trade-off:",
+      resultsTitle: "Baseline vs. final results",
+      conclusionTitle: "Conclusion and impact",
+      conclusionLead: "Main result and practical trade-off.",
+      keyTradeOff: "Main trade-off:",
       scopeNote: "Scope note:",
       prevProject: "Previous project",
       nextProject: "Next project",
@@ -156,7 +156,7 @@ export const UI_COPY: Record<Language, UiCopy> = {
     footer: {
       contactHeading: "Contact",
       contactNote:
-        "Based in Semarang, Central Java, Indonesia. Feel free to reach out via email or LinkedIn regarding data science opportunities or project discussions.",
+        "Based in Semarang, Central Java, Indonesia. Email me or message me on LinkedIn about data science roles or project work.",
       emailLabel: "Email",
       phoneLabel: "Phone / WhatsApp",
     },
@@ -185,24 +185,24 @@ export const UI_COPY: Record<Language, UiCopy> = {
       metaLanguagesVal: "Indonesia (Native), Inggris (B2 EPrT)",
     },
     sections: {
-      projectsTitle: "Proyek Pilihan",
+      projectsTitle: "Proyek pilihan",
       projectsLead:
-        "Empat proyek end-to-end mencakup prediksi churn, klasifikasi gambar, optimasi model NLP, dan evaluasi RAG.",
+        "Empat proyek lengkap dengan perbandingan baseline: prediksi churn, klasifikasi gambar, model NLP di CPU, dan evaluasi RAG.",
       viewDetails: "Lihat detail",
-      experienceTitle: "Pengalaman Kerja",
+      experienceTitle: "Pengalaman kerja",
       experienceLead:
-        "Pengembangan sistem web klinis, validasi data terstruktur, dan alur produksi konten kesehatan.",
+        "Sistem web rumah sakit, validasi data klinis, dan konten edukasi kesehatan.",
       educationTitle: "Pendidikan",
       educationLead:
-        "Gelar Sarjana Informatika dan pelatihan intensif Data Science & Machine Learning.",
-      honorsTitle: "Penghargaan & Publikasi",
-      honorsLead: "Publikasi dan presentasi makalah konferensi internasional.",
-      skillsTitle: "Keahlian Teknis",
+        "S1 Informatika Universitas Telkom dan bootcamp Data Science & ML.",
+      honorsTitle: "Penghargaan & publikasi",
+      honorsLead: "Makalah riset yang dipublikasikan dan dipresentasikan di konferensi berafiliasi IEEE.",
+      skillsTitle: "Keahlian teknis",
       skillsLead:
-        "Bahasa pemrograman, library, database, dan tools visualisasi yang digunakan dalam proyek analisis data dan machine learning.",
+        "Bahasa pemrograman, library, dan database yang saya pakai di proyek data dan ML.",
       certificationsTitle: "Sertifikasi",
       certificationsLead:
-        "Pelatihan dan sertifikasi di bidang analisis data, SQL, Power BI, dan dasar-dasar AI.",
+        "Pelatihan yang telah diselesaikan di bidang analisis data, SQL, Power BI, dan dasar AI.",
       certYear: "Tahun",
       certName: "Sertifikasi",
       certIssuer: "Penerbit",
@@ -211,10 +211,10 @@ export const UI_COPY: Record<Language, UiCopy> = {
     },
     detail: {
       allProjects: "Semua proyek",
-      problemTitle: "Masalah & Dataset",
+      problemTitle: "Masalah dan dataset",
       primaryMetricPrefix: "Metrik utama:",
-      resultsTitle: "Perbandingan Baseline vs. Hasil Akhir",
-      conclusionTitle: "Kesimpulan & Dampak Bisnis",
+      resultsTitle: "Baseline vs. hasil akhir",
+      conclusionTitle: "Kesimpulan dan dampak bisnis",
       conclusionLead: "Hasil utama dan trade-off di lapangan.",
       keyTradeOff: "Trade-off utama:",
       scopeNote: "Catatan batasan:",
@@ -231,7 +231,7 @@ export const UI_COPY: Record<Language, UiCopy> = {
     footer: {
       contactHeading: "Kontak",
       contactNote:
-        "Berdomisili di Semarang, Jawa Tengah. Silakan hubungi saya melalui email atau LinkedIn untuk peluang karier di bidang data science maupun diskusi proyek.",
+        "Saya berdomisili di Semarang, Jawa Tengah. Silakan hubungi saya lewat email atau LinkedIn untuk peluang di bidang data science atau diskusi proyek.",
       emailLabel: "Email",
       phoneLabel: "Telepon / WhatsApp",
     },
@@ -242,43 +242,43 @@ const PROFILE_ID = {
   ...PROFILE,
   location: "Semarang, Jawa Tengah, Indonesia",
   heroSentence:
-    "Lulusan Informatika yang membangun solusi analitik data, machine learning, dan LLM secara end-to-end dengan Python dan SQL — mencakup predictive modeling, computer vision, fine-tuning NLP, hingga sistem RAG. Sebelumnya berpengalaman mengembangkan sistem web klinis dan KPI dashboard di RS Panti Wilasa Dr. Cipto, serta menangani alur produksi konten kesehatan berbasis AI.",
+    "Saya lulusan Informatika yang membangun proyek analitik data, machine learning, dan LLM dengan Python dan SQL. Proyek saya mencakup prediksi churn, klasifikasi gambar, kompresi model NLP, dan evaluasi RAG. Sebelumnya, saya membangun aplikasi web klinis dan dashboard KPI di RS Panti Wilasa Dr. Cipto, dan kini memproduksi konten edukasi kesehatan berbantuan AI.",
 };
 
 const EXPERIENCES_ID: ExperienceItem[] = [
   {
-    period: "Nov 2026 – Sekarang",
+    period: "Nov 2026 hingga Sekarang",
     role: "Freelance AI Content Producer",
     organization: "Klien Pribadi (Dokter)",
     locationOrContext:
       "Konten dipublikasikan untuk Klinik Pratama Prima Medika dan RS Panti Wilasa Dr. Cipto",
     highlights: [
-      "Memproduksi 20+ video edukasi dan konten carousel seputar obesitas serta kesehatan, mulai dari riset materi, penulisan naskah, hingga visual termasuk animasi 3D.",
-      "Membangun alur produksi berbasis AI menggunakan AI agents dan Three.js agar pembuatan konten berjalan konsisten dan lebih efisien.",
+      "Memproduksi 20+ video edukasi dan carousel seputar obesitas dan kesehatan, mencakup riset materi, naskah, visual, dan animasi 3D.",
+      "Membangun alur kerja berbantuan AI dengan AI agents dan Three.js untuk mempercepat produksi video dan carousel rutin.",
     ],
   },
   {
-    period: "Jul 2025 – Agu 2025",
+    period: "Jul 2025 hingga Agu 2025",
     role: "IT & Full Stack Developer Intern",
     organization: "Rumah Sakit Panti Wilasa Dr. Cipto",
     locationOrContext: "Semarang, Indonesia",
     highlights: [
-      "Menstandardisasi dan memvalidasi 40+ field data klinis serta merancang KPI analytics dashboard operasional untuk meningkatkan akurasi pelaporan dan pemantauan rumah sakit secara real-time.",
-      "Membangun platform web Medical Check-Up (MCU) yang digunakan oleh 20+ staf klinis, menggantikan pencatatan manual menjadi alur digital terstruktur dengan dukungan 20+ endpoint RESTful API.",
+      "Menstandardisasi dan memvalidasi 40+ field data klinis serta membangun dashboard KPI rumah sakit untuk pelaporan real time.",
+      "Membangun aplikasi web Medical Check-Up (MCU) untuk 20+ staf klinis, menggantikan formulir kertas dengan pencatatan digital berbasis 20+ endpoint REST API.",
     ],
   },
 ];
 
 const EDUCATION_ID: EducationItem[] = [
   {
-    period: "Jun 2026 – Sekarang",
+    period: "Jun 2026 hingga Sekarang",
     program: "Bootcamp Data Science & Machine Learning",
     institution: "Dibimbing.id",
     detail:
       "Data preprocessing, EDA, analisis statistik, feature engineering, SQL, supervised dan unsupervised learning, ensemble learning, deep learning, serta time series forecasting.",
   },
   {
-    period: "Sep 2022 – Jan 2026",
+    period: "Sep 2022 hingga Jan 2026",
     program: "S1 Informatika (Bachelor of Computer Science)",
     institution: "Universitas Telkom, Bandung",
     detail:
@@ -293,7 +293,7 @@ const HONORS_ID: HonorItem[] = [
     organization:
       "BTS Informatics International Conference (IEEE Indonesia Section)",
     detail:
-      "Menulis dan mempresentasikan makalah riset Performance Evaluation of LightGCN for Amazon Product Recommendation, yang meningkatkan Recall@20 sebesar 116% dan NDCG@20 sebesar 101% dibandingkan Item-Based Collaborative Filtering.",
+      "Menulis dan mempresentasikan makalah Performance Evaluation of LightGCN for Amazon Product Recommendation. Model LightGCN menaikkan Recall@20 sebesar 116% dan NDCG@20 sebesar 101% dibanding Item-Based Collaborative Filtering.",
   },
 ];
 
@@ -327,22 +327,22 @@ const SKILL_GROUPS_ID: SkillGroup[] = [
 const PROJECTS_ID: ProjectCaseStudy[] = [
   {
     ...PROJECTS[0],
-    title: "Deteksi Churn Pelanggan dengan Leak-Free SMOTE dan Optuna",
-    domain: "Machine Learning Tabular",
+    title: "Prediksi churn pelanggan dengan SMOTE bebas kebocoran dan Optuna",
+    domain: "Machine learning tabular",
     cardSummary:
-      "Biaya mendapatkan pelanggan baru jauh lebih mahal dibanding mempertahankan pelanggan lama, sehingga tim retensi perlu mengenali pelanggan berisiko sebelum mereka berhenti berlangganan. Dengan Random Forest, SMOTE, dan Optuna, deteksi pelanggan yang benar-benar akan churn meningkat dari 55.90% menjadi 71.43% pada data uji baru, memberi waktu lebih awal bagi bisnis untuk menjaga pendapatan berulang.",
+      "Saya membangun model prediksi churn untuk menandai pelanggan yang berisiko berhenti berlangganan lebih awal. Menjalankan SMOTE di dalam cross-validation agar bebas kebocoran data dan menyetel Random Forest lewat Optuna menaikkan recall churn dari 55.90% ke 71.43% pada data uji baru.",
     headlineMetric: {
       value: "71.43%",
       label: "Recall data uji",
-      context: "Naik dari baseline validasi 55.90% (+27.33% secara relatif)",
+      context: "Naik dari baseline 55.90% (+27.33% lebih tinggi)",
     },
     switcherChart: {
       ...PROJECTS[0].switcherChart,
       title: "Baseline vs. Random Forest hasil tuning Optuna (data validasi)",
       subtitle:
-        "Recall naik 15,28 poin persentase dan F1-Score meningkat dari 0.564 menjadi 0.593.",
+        "Recall naik 15,28 poin persentase dan F1-Score naik dari 0.564 ke 0.593.",
       baselineLabel: "Baseline RF + SMOTE",
-      finalLabel: "RF Tuning Optuna + SMOTE",
+      finalLabel: "RF tuning Optuna + SMOTE",
       bars: [
         { metric: "Recall (utama)", baseline: 55.9, final: 71.18 },
         { metric: "F1-Score", baseline: 56.39, final: 59.33 },
@@ -354,12 +354,12 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
       ...PROJECTS[0].animation,
       title: "Alur 5-fold cross-validation dan tuning SMOTE bebas kebocoran data",
       caption:
-        "Oversampling SMOTE dijalankan khusus di dalam tiap training fold selama 200 percobaan Optuna agar skor validasi dan uji tetap murni tanpa data leakage.",
+        "Oversampling SMOTE hanya berjalan di dalam tiap training fold selama 200 percobaan Optuna supaya skor validasi dan uji bebas dari data leakage.",
     },
     problem: {
       ...PROJECTS[0].problem,
       businessContext:
-        "Perusahaan berbasis langganan kehilangan pendapatan rutin setiap kali pelanggan berhenti tanpa terdeteksi lebih dulu. Karena anggaran retensi terbatas, model perlu menangkap sebanyak mungkin pelanggan yang benar-benar berisiko churn sebelum mereka membatalkan layanan. Melewatkan pelanggan churn (False Negative) berarti kehilangan seluruh nilai langganan pelanggan tersebut, sedangkan menghubungi pelanggan loyal (False Positive) hanya membutuhkan biaya promosi yang jauh lebih kecil.",
+        "Bisnis langganan kehilangan pendapatan setiap kali pelanggan berhenti tanpa terdeteksi. Karena anggaran retensi terbatas, model harus menangkap sebanyak mungkin pelanggan yang akan berhenti. Melewatkan pelanggan churn (False Negative) menghilangkan seluruh nilai langganan mereka, sedangkan menghubungi pelanggan setia (False Positive) hanya memerlukan biaya promosi kecil.",
       primaryMetric: "Recall pada kelas Churn",
     },
     dataset: {
@@ -371,25 +371,25 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
         { label: "Train / Val / Test", value: "4,402 / 1,101 / 1,376" },
       ],
       qualitySteps: [
-        "Menghapus fitur tagihan yang redundan (TotalCharges VIF 10.04) dan mengunci 1.376 data uji terpisah agar evaluasi benar-benar mencerminkan pelanggan baru.",
-        "Menyeimbangkan rasio kelas 73,7% vs. 26,3% khusus di dalam training fold sehingga data validasi 100% bebas kebocoran data.",
+        "Menghapus TotalCharges (VIF 10.04) karena tumpang tindih dengan lama langganan dan tagihan bulanan, lalu memisahkan 1.376 akun uji dari seluruh proses latihan.",
+        "Menjalankan SMOTE hanya di dalam training fold untuk menyeimbangkan rasio kelas 73,7% vs. 26,3% tanpa membocorkan data sintetis ke validasi.",
       ],
     },
     pipeline: {
       ...PROJECTS[0].pipeline,
       stages: [
         {
-          stage: "1. Split Bebas Bocor",
+          stage: "1. Split bebas bocor",
           method: "64% train, 16% validasi, 20% data uji terpisah",
           rationale: PROJECTS[0].pipeline.stages[0].rationale,
         },
         {
-          stage: "2. Seleksi Fitur (VIF)",
+          stage: "2. Seleksi fitur (VIF)",
           method: "Menghapus TotalCharges redundan (VIF 10.04 jadi < 2.5)",
           rationale: PROJECTS[0].pipeline.stages[1].rationale,
         },
         {
-          stage: "3. In-Fold SMOTE",
+          stage: "3. In-fold SMOTE",
           method: "Oversampling hanya berjalan di dalam 5-fold training CV",
           rationale: PROJECTS[0].pipeline.stages[2].rationale,
         },
@@ -403,7 +403,7 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
     baseline: {
       ...PROJECTS[0].baseline,
       findings:
-        "Model baseline melewatkan 127 dari 288 pelanggan churn di data validasi (55.90% recall); setelah tuning Optuna, pelanggan churn yang terlewat turun menjadi 83 dan bertahan stabil di 71.43% recall pada data uji baru.",
+        "Random Forest bawaan melewatkan 127 dari 288 pelanggan churn di validasi (55.90% recall). Setelah tuning Optuna, yang terlewat turun menjadi 83 (71.18% recall) dan bertahan di 71.43% pada data uji.",
     },
     experiments: {
       ...PROJECTS[0].experiments,
@@ -423,14 +423,14 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
           accuracy: "77.38%",
         },
         {
-          model: "Random Forest Tuning Optuna + SMOTE (validasi)",
+          model: "Random Forest tuning Optuna + SMOTE (validasi)",
           recall: "71.18%",
           precision: "50.87%",
           f1: "59.33%",
           accuracy: "74.48%",
         },
         {
-          model: "Random Forest Tuning Optuna + SMOTE (uji terpisah)",
+          model: "Random Forest tuning Optuna + SMOTE (uji terpisah)",
           recall: "71.43%",
           precision: "49.31%",
           f1: "58.34%",
@@ -438,9 +438,9 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
         },
       ],
       confusionMatrix: {
-        title: "Confusion matrix validasi: Baseline vs. Model Akhir",
+        title: "Confusion matrix validasi: baseline vs. model akhir",
         caption:
-          "Tuning menekan pelanggan churn yang terlewat (False Negative) dari 127 menjadi 83 di data validasi (+44 pelanggan churn berhasil terdeteksi). Pada 1.376 data uji baru, model menangkap 250 dari 350 pelanggan churn (100 terlewat).",
+          "Tuning menekan pelanggan churn yang terlewat (False Negative) dari 127 menjadi 83 di data validasi (+44 pelanggan churn terdeteksi). Pada 1.376 data uji baru, model menangkap 250 dari 350 pelanggan churn (100 terlewat).",
         labels: ["Tidak Churn", "Churn"],
         baseline: [691, 122, 127, 161],
         final: [615, 198, 83, 205],
@@ -450,22 +450,22 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
       ...PROJECTS[0].finalResult,
       keyNumbers: [
         {
-          label: "Recall Data Uji",
+          label: "Recall data uji",
           value: "71.43%",
           delta: "+27.33% relatif di val",
         },
         {
-          label: "Churn Tertangkap (Uji)",
+          label: "Churn tertangkap (uji)",
           value: "250 / 350",
           delta: "100 terlewat",
         },
         {
-          label: "F1-Score Validasi",
+          label: "F1-Score validasi",
           value: "59.33%",
           delta: "+2.94 pp vs baseline",
         },
         {
-          label: "Churn Terlewat (Val)",
+          label: "Churn terlewat (val)",
           value: "83",
           delta: "Turun dari 127",
         },
@@ -474,21 +474,21 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
     conclusion: {
       ...PROJECTS[0].conclusion,
       businessImpact:
-        "Menaikkan deteksi pelanggan churn dari 55.90% ke 71.43% berarti perusahaan berhasil mencegah sekitar 44 tambahan pelanggan yang hilang untuk setiap 1.100 akun yang dipantau. Daripada kehilangan pelanggan diam-diam atau membuang anggaran promo ke semua orang, tim retensi bisa memfokuskan penawaran ringan (seperti email penawaran perpanjangan) khusus ke pelanggan berisiko tinggi untuk menjaga pendapatan berulang.",
+        "Kenaikan recall dari 55.90% ke 71.43% membantu tim menangkap sekitar 44 akun berisiko tambahan untuk tiap 1.100 pelanggan yang dipantau. Tim retensi bisa mengirim email pengingat atau promo ringan ke akun tersebut sebelum mereka berhenti.",
       tradeOffs: [
-        "Menangkap lebih banyak pelanggan churn memang meningkatkan alarm palsu (Precision bergeser dari 56.89% ke 50.87%), sehingga model ini paling cocok dipasangkan dengan program retensi berbiaya rendah, bukan diskon besar secara massal.",
+        "Menangkap lebih banyak pelanggan churn ikut menaikkan alarm palsu (Precision turun dari 56.89% ke 50.87%), sehingga model ini lebih cocok untuk penawaran berbiaya rendah dibanding diskon besar secara massal.",
       ],
       limitations: [
-        "Hasil ini memakai ambang batas standar 0.50; saat masuk produksi, threshold bisa disesuaikan langsung dengan anggaran kampanye retensi dan nilai rata-rata pelanggan (LTV).",
+        "Hasil ini memakai ambang batas standar 0.50. Saat masuk produksi, threshold bisa digeser sesuai anggaran kampanye retensi dan nilai pelanggan (LTV).",
       ],
     },
   },
   {
     ...PROJECTS[1],
-    title: "Klasifikasi Gambar Multi-Kelas dengan Custom CNN (75 Spesies)",
-    domain: "Computer Vision & Deep Learning",
+    title: "Klasifikasi gambar 75 spesies kupu-kupu dengan custom CNN",
+    domain: "Computer vision & deep learning",
     cardSummary:
-      "Menyortir dan melabeli katalog gambar besar dengan puluhan kategori serupa secara manual memakan waktu, mahal, dan sulit diskalakan. Dengan merancang Custom CNN TensorFlow/Keras dari nol untuk 75 spesies kupu-kupu, akurasi klasifikasi otomatis naik dari 54.00% menjadi 74.92% sambil memangkas ukuran model sebesar 36.6%, sehingga proses katalogisasi jauh lebih cepat dengan biaya server lebih hemat.",
+      "Saya melatih custom CNN dengan TensorFlow/Keras dari nol untuk mengenali 75 spesies kupu-kupu dari 6.499 foto. Penambahan augmentasi, regularisasi L2, pooling lebih dalam, dan He initialization menaikkan akurasi validasi dari 54.00% ke 74.92% sambil memangkas parameter model 36.6% (dari 8.50M ke 5.39M).",
     headlineMetric: {
       value: "74.92%",
       label: "Akurasi validasi 75 kelas",
@@ -497,30 +497,30 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
     },
     switcherChart: {
       ...PROJECTS[1].switcherChart,
-      title: "Perkembangan Custom CNN selama 50 epoch (75 spesies kupu-kupu)",
+      title: "Perkembangan custom CNN selama 50 epoch (75 spesies kupu-kupu)",
       subtitle:
         "Akurasi validasi naik +20,92 poin persentase sementara gap train-validasi turun dari 46.0% menjadi 20.4%.",
       baselineLabel: "Baseline (CNN 3-layer)",
-      finalLabel: "Final (CNN 8-layer + He Init)",
+      finalLabel: "Final (CNN 8-layer + He init)",
       bars: [
-        { metric: "Akurasi Validasi", baseline: 54.0, final: 74.92 },
-        { metric: "Rata-rata 10 Epoch Akhir", baseline: 54.1, final: 73.68 },
-        { metric: "Gap Train-Val (makin kecil baik)", baseline: 46.0, final: 20.44 },
-        { metric: "Akurasi Training", baseline: 100.0, final: 95.36 },
+        { metric: "Akurasi validasi", baseline: 54.0, final: 74.92 },
+        { metric: "Rata-rata 10 epoch akhir", baseline: 54.1, final: 73.68 },
+        { metric: "Gap train-val (makin kecil baik)", baseline: 46.0, final: 20.44 },
+        { metric: "Akurasi training", baseline: 100.0, final: 95.36 },
       ],
     },
     animation: {
       ...PROJECTS[1].animation,
-      title: "Ekstraksi fitur Custom CNN berlapis dan audit inisialisasi bobot",
+      title: "Ekstraksi fitur custom CNN berlapis dan audit inisialisasi bobot",
       caption:
         "Menunjukkan pemrosesan gambar 128x128 RGB melalui augmentasi langsung, empat blok konvolusi ganda dengan He initialization dan dropout, hingga prediksi 75 kelas.",
     },
     problem: {
       ...PROJECTS[1].problem,
       businessContext:
-        "Organisasi yang mengelola katalog visual berskala besar — seperti pemantauan keanekaragaman hayati, pertanian, maupun inspeksi produk — menghadapi biaya pelabelan manual yang tinggi ketika harus membedakan puluhan kategori yang tampak mirip. Ketika API vision berbayar atau model pretrained berukuran raksasa tidak memungkinkan, tim membutuhkan model klasifikasi yang ringan, mandiri, dan tetap akurat meski jumlah foto per kelas terbatas (~71–131 foto per spesies).",
+        "Tim survei ekologi, pertanian, atau inspeksi visual sering harus memilah ribuan foto dengan puluhan kategori yang mirip. Saat API vision berbayar atau model pretrained besar tidak bisa dipakai, mereka butuh model kecil yang berdiri sendiri dan tetap akurat dengan data terbatas (71 sampai 131 foto per spesies).",
       primaryMetric:
-        "Akurasi Validasi dan Gap Generalisasi Train-Validasi di 75 kelas",
+        "Akurasi validasi dan gap generalisasi train-validasi di 75 kelas",
     },
     dataset: {
       ...PROJECTS[1].dataset,
@@ -531,30 +531,30 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
         { label: "Dimensi input", value: "128x128x3" },
       ],
       qualitySteps: [
-        "Membagi seluruh 75 spesies (71–131 foto per kelas) secara stratified 80/20 untuk training dan validasi tanpa file rusak maupun hilang.",
-        "Menerapkan augmentasi gambar real-time (flip, rotasi, zoom, kontras) saat training agar model tidak sekadar menghafal foto latihan.",
+        "Memeriksa seluruh 6.499 gambar dari file hilang atau label ganda, lalu membagi 75 spesies (71 sampai 131 foto per kelas) secara stratified 80/20 untuk training dan validasi.",
+        "Menambah augmentasi langsung (flip, rotasi, zoom, kontras) saat training supaya model berhenti menghafal jumlah foto per spesies yang sedikit.",
       ],
     },
     pipeline: {
       ...PROJECTS[1].pipeline,
       stages: [
         {
-          stage: "1. Baseline (CNN 3-Layer)",
+          stage: "1. Baseline (CNN 3-layer)",
           method: "3 blok konvolusi, 8.50M parameter, tanpa regularisasi",
           rationale: PROJECTS[1].pipeline.stages[0].rationale,
         },
         {
-          stage: "2. Regularisasi 3-Layer",
+          stage: "2. Regularisasi 3-layer",
           method: "Menambah augmentasi real-time, L2 decay, dan dropout",
           rationale: PROJECTS[1].pipeline.stages[1].rationale,
         },
         {
-          stage: "3. Diagnosis CNN 8-Layer",
+          stage: "3. Diagnosis CNN 8-layer",
           method: "Inisialisasi Glorot bawaan macet di akurasi 2.0%",
           rationale: PROJECTS[1].pipeline.stages[2].rationale,
         },
         {
-          stage: "4. Final CNN 8-Layer",
+          stage: "4. Final CNN 8-layer",
           method: "He initialization + block dropout (5.39M parameter)",
           rationale: PROJECTS[1].pipeline.stages[3].rationale,
         },
@@ -563,17 +563,17 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
     baseline: {
       ...PROJECTS[1].baseline,
       findings:
-        "Baseline 3-layer tanpa regularisasi menghafal data latih (100% training vs. 54.00% validasi); penambahan regularisasi, pooling lebih dalam, dan He initialization menaikkan akurasi validasi ke 74.92% dengan 36.6% lebih sedikit parameter.",
+        "Baseline 3-layer menghafal data latih (100% training vs. 54.00% validasi). Beralih ke CNN 8-layer dengan regularisasi dan He initialization menaikkan akurasi validasi ke 74.92% dengan 36.6% lebih sedikit parameter.",
     },
     experiments: {
       ...PROJECTS[1].experiments,
       columns: [
-        { key: "config", label: "Konfigurasi Model", align: "left" },
+        { key: "config", label: "Konfigurasi model", align: "left" },
         { key: "params", label: "Parameter", align: "right" },
-        { key: "valAcc", label: "Akurasi Val", align: "right" },
-        { key: "avg10", label: "Rata-rata 10 Ep", align: "right" },
-        { key: "gap", label: "Gap Train-Val", align: "right" },
-        { key: "valLoss", label: "Val Loss", align: "right" },
+        { key: "valAcc", label: "Akurasi val", align: "right" },
+        { key: "avg10", label: "Rata-rata 10 ep", align: "right" },
+        { key: "gap", label: "Gap train-val", align: "right" },
+        { key: "valLoss", label: "Val loss", align: "right" },
       ],
       rows: [
         {
@@ -585,7 +585,7 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
           valLoss: "5.00",
         },
         {
-          config: "3-layer + Regularisasi (Aug, L2, Dropout)",
+          config: "3-layer + regularisasi (Aug, L2, Dropout)",
           params: "8.50M",
           valAcc: "70.46%",
           avg10: "70.45%",
@@ -609,7 +609,7 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
           valLoss: "1.64",
         },
         {
-          config: "Final 8-layer (He init + Block Dropout)",
+          config: "Final 8-layer (He init + block dropout)",
           params: "5.39M",
           valAcc: "74.92%",
           avg10: "73.68%",
@@ -625,29 +625,29 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
         { label: "Regularisasi (+Aug/L2/Drop)", value: 70.46 },
         { label: "CNN 8-layer (Glorot)", value: 2.0, detail: "Macet" },
         { label: "CNN 8-layer (He init)", value: 73.08 },
-        { label: "Final (He + Block Drop)", value: 74.92, highlight: true },
+        { label: "Final (He + block drop)", value: 74.92, highlight: true },
       ],
     },
     finalResult: {
       ...PROJECTS[1].finalResult,
       keyNumbers: [
         {
-          label: "Akurasi Validasi",
+          label: "Akurasi validasi",
           value: "74.92%",
           delta: "+20.92 pp vs baseline",
         },
         {
-          label: "Rata-rata 10 Epoch Akhir",
+          label: "Rata-rata 10 epoch akhir",
           value: "73.68%",
           delta: "+19.58 pp vs baseline",
         },
         {
-          label: "Gap Train-Val",
+          label: "Gap train-val",
           value: "20.44 pp",
           delta: "-25.56 pp vs baseline",
         },
         {
-          label: "Total Parameter",
+          label: "Total parameter",
           value: "5.39M",
           delta: "-36.6% vs 8.50M",
         },
@@ -656,21 +656,21 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
     conclusion: {
       ...PROJECTS[1].conclusion,
       businessImpact:
-        "Bagi tim yang mengelola katalog gambar berskala besar (seperti survei ekologi, agrikultur, atau sortir produk), kenaikan akurasi dari 54.00% ke 74.92% secara nyata mengurangi waktu sortir manual sekaligus membuat file model 36.6% lebih ringan (20.55 MB dibanding 32.43 MB). Model vision yang ringkas dan mandiri menekan biaya cloud serta mudah dijalankan di perangkat lapangan tanpa biaya API per gambar.",
+        "Kenaikan akurasi dari 54.00% ke 74.92% mengurangi pekerjaan sortir foto manual, sementara pengecilan ukuran model dari 32.43 MB ke 20.55 MB (-36.6%) menekan biaya penyimpanan dan server. Model ini cukup ringan untuk berjalan di perangkat lapangan tanpa biaya API per gambar.",
       tradeOffs: [
-        "Model 8-layer memang menggunakan 36.6% lebih sedikit parameter dan ruang penyimpanan, namun waktu komputasi per gambar sedikit lebih tinggi dibanding baseline 3-layer.",
+        "Model 8-layer memakai 36.6% lebih sedikit parameter dan ruang penyimpanan, tetapi waktu komputasi per gambar sedikit lebih lama dibanding baseline 3-layer.",
       ],
       limitations: [
-        "Dengan ~70 foto latih per spesies, masih tersisa gap 20,4% antara akurasi training dan validasi; menambah koleksi foto atau menerapkan transfer learning dapat mendorong akurasi di lapangan lebih tinggi lagi.",
+        "Dengan sekitar 70 foto latih per spesies, masih ada gap 20,4% antara akurasi training dan validasi. Menambah foto berlabel atau memakai transfer learning bisa mendorong akurasi di lapangan lebih tinggi.",
       ],
     },
   },
   {
     ...PROJECTS[2],
-    title: "Analisis Sentimen Edge dengan LoRA dan ONNX INT8 Quantization",
-    domain: "NLP & Edge AI Deployment",
+    title: "Klasifikasi sentimen di CPU dengan LoRA dan kuantisasi ONNX INT8",
+    domain: "NLP & edge AI deployment",
     cardSummary:
-      "Memantau ulasan pelanggan dalam skala besar umumnya memerlukan server GPU mahal karena model bahasa standar terlalu berat dan lambat di CPU biasa. Dengan melakukan fine-tuning DistilBERT menggunakan LoRA lalu mengompresinya ke ONNX INT8, ukuran model menyusut 3.98x menjadi 67.4 MB dan berjalan 31.7% lebih cepat di CPU sambil meningkatkan akurasi ke 0.8819 F1, sehingga bisa dijalankan di server hemat biaya maupun perangkat edge.",
+      "Saya melakukan fine-tuning DistilBERT pada ulasan IMDb dengan LoRA (1.09% parameter) lalu mengompresinya ke ONNX INT8 untuk CPU. Menaikkan batas panjang ulasan dari 128 ke 256 token mengangkat test F1 dari 0.8419 ke 0.8819, sedangkan kuantisasi INT8 mengecilkan model 3.98x (jadi 67.4 MB) dan memangkas latensi CPU 31.7%.",
     headlineMetric: {
       value: "3.98x",
       label: "Kompresi ukuran model",
@@ -686,7 +686,7 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
       finalLabel: "ONNX INT8 (terkuantisasi)",
       bars: [
         { metric: "Latensi (ms/ulasan)", baseline: 305.4, final: 208.6 },
-        { metric: "Ukuran Model (MB)", baseline: 267.8, final: 67.4 },
+        { metric: "Ukuran model (MB)", baseline: 267.8, final: 67.4 },
       ],
     },
     animation: {
@@ -698,7 +698,7 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
     problem: {
       ...PROJECTS[2].problem,
       businessContext:
-        "Platform umpan balik pelanggan dan sistem moderasi teks membutuhkan klasifikasi sentimen yang akurat tanpa harus menanggung biaya sewa GPU terus-menerus. Melatih ulang seluruh 67 juta parameter Transformer terasa berat saat eksperimen, sementara file PyTorch FP32 mentah (268 MB) terlalu besar dan lambat untuk perangkat edge atau server CPU standar. Tantangannya adalah menjaga akurasi sentimen tetap tinggi sambil memangkas ukuran file dan latensi secara drastis.",
+        "Platform ulasan pelanggan dan alat moderasi teks butuh penilaian sentimen yang akurat tanpa biaya sewa GPU terus-menerus. Melatih ulang seluruh 67 juta parameter Transformer lambat untuk eksperimen, sedangkan file PyTorch FP32 mentah (268 MB) terlalu berat untuk memori edge dan CPU biasa. Targetnya adalah menjaga akurasi tetap tinggi sambil memangkas ukuran file dan waktu respons CPU.",
       primaryMetric:
         "Macro F1-Score disertai ukuran model (MB) dan latensi CPU 1-thread (ms)",
     },
@@ -711,25 +711,25 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
         { label: "Median panjang ulasan", value: "230 token" },
       ],
       qualitySteps: [
-        "Membersihkan 295 ulasan duplikat dan 123 data yang bocor antara train dan test sebelum sampling agar hasil pengujian benar-benar jujur.",
-        "Menemukan bahwa 89,3% ulasan terpotong di batas 128 token; memperluas konteks ke 256 token memangkas pemotongan hingga separuhnya dan menaikkan test F1 sebesar +4,0 pp.",
+        "Menghapus 295 ulasan duplikat dan 123 data yang sama antara train dan test sebelum mengambil sampel 5.000 / 1.000 / 1.000 agar skor uji bebas bocor.",
+        "Analisis error menunjukkan 89,3% ulasan terpotong di 128 token. Menaikkan batas ke 256 token memangkas pemotongan hingga separuhnya dan menambah +4,0 pp pada test F1.",
       ],
     },
     pipeline: {
       ...PROJECTS[2].pipeline,
       stages: [
         {
-          stage: "1. Fine-Tuning LoRA",
+          stage: "1. Fine-tuning LoRA",
           method: "Melatih hanya 1.09% parameter DistilBERT (adapter 3.0 MB)",
           rationale: PROJECTS[2].pipeline.stages[0].rationale,
         },
         {
-          stage: "2. Tuning Berbasis Error",
-          method: "Menggandakan batas token (128 → 256) atasi ulasan terpotong",
+          stage: "2. Tuning berbasis error",
+          method: "Menggandakan batas token (128 ke 256) atasi ulasan terpotong",
           rationale: PROJECTS[2].pipeline.stages[1].rationale,
         },
         {
-          stage: "3. Merge & Ekspor ONNX",
+          stage: "3. Merge & ekspor ONNX",
           method: "Gabung bobot FP32 dengan 100% kesamaan prediksi PyTorch",
           rationale: PROJECTS[2].pipeline.stages[2].rationale,
         },
@@ -743,15 +743,15 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
     baseline: {
       ...PROJECTS[2].baseline,
       findings:
-        "Model baseline memotong 89,3% ulasan di 128 token (0.8419 test F1) dan berukuran 268 MB; memperpanjang konteks ke 256 token mengangkat test F1 ke 0.8819, dan ONNX INT8 mengecilkan model 3.98x menjadi 67.4 MB.",
+        "Baseline 128 token memotong 89,3% ulasan (0.8419 test F1) dengan ukuran 268 MB. Menaikkan batas ke 256 token mengangkat test F1 ke 0.8819, lalu ONNX INT8 mengecilkan file 3.98x menjadi 67.4 MB.",
     },
     experiments: {
       ...PROJECTS[2].experiments,
       columns: [
         { key: "variant", label: "Eksperimen / Runtime", align: "left" },
-        { key: "detail", label: "Perubahan Utama", align: "left" },
+        { key: "detail", label: "Perubahan utama", align: "left" },
         { key: "f1", label: "Macro F1", align: "right" },
-        { key: "size", label: "Ukuran File", align: "right" },
+        { key: "size", label: "Ukuran file", align: "right" },
         { key: "latency", label: "Latensi CPU", align: "right" },
       ],
       rows: [
@@ -763,21 +763,21 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
           latency: "Train GPU 76 dtk",
         },
         {
-          variant: "LoRA Diperluas (All Attention, 128 token)",
+          variant: "LoRA diperluas (all attention, 128 token)",
           detail: "1.31% dilatih (+147k param)",
           f1: "0.8470 val",
           size: "3.6 MB adapter",
           latency: "Train GPU 55 dtk",
         },
         {
-          variant: "LoRA Optimal (256 token)",
+          variant: "LoRA optimal (256 token)",
           detail: "1.09% dilatih, 44.0% terpotong",
           f1: "0.8930 val / 0.8819 test",
           size: "3.0 MB adapter",
           latency: "Train GPU 87 dtk",
         },
         {
-          variant: "PyTorch Merged FP32 (CPU)",
+          variant: "PyTorch merged FP32 (CPU)",
           detail: "Presisi penuh, CPU 1-thread",
           f1: "0.8798 (100% ref)",
           size: "267.8 MB",
@@ -791,28 +791,28 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
           latency: "283.9 ms",
         },
         {
-          variant: "ONNX INT8 Quantized (CPU)",
+          variant: "ONNX INT8 quantized (CPU)",
           detail: "3.98x lebih kecil, 97% cocok PyTorch",
           f1: "0.8897 (97% cocok)",
           size: "67.4 MB",
           latency: "208.6 ms",
         },
       ],
-      chartTitle: "Macro F1 Fine-tuning: ukuran adapter vs. panjang ulasan",
+      chartTitle: "Macro F1 fine-tuning: ukuran adapter vs. panjang ulasan",
       chartSubtitle:
         "Menambah parameter attention hanya menaikkan F1 +0.0001; menggandakan batas token ke 256 menambah +0.0461.",
       chartPoints: [
         { label: "Baseline LoRA (128 token)", value: 0.8469 },
-        { label: "LoRA Diperluas (All Attn)", value: 0.847 },
-        { label: "LoRA Optimal (256 token, val)", value: 0.893, highlight: true },
-        { label: "LoRA Optimal (256 token, test)", value: 0.8819, highlight: true },
+        { label: "LoRA diperluas (all attn)", value: 0.847 },
+        { label: "LoRA optimal (256 token, val)", value: 0.893, highlight: true },
+        { label: "LoRA optimal (256 token, test)", value: 0.8819, highlight: true },
       ],
     },
     finalResult: {
       ...PROJECTS[2].finalResult,
       keyNumbers: [
         {
-          label: "Ukuran Model (INT8)",
+          label: "Ukuran model (INT8)",
           value: "67.4 MB",
           delta: "3.98x lebih kecil dari 268 MB",
         },
@@ -822,12 +822,12 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
           delta: "-31.7% vs PyTorch 305.4 ms",
         },
         {
-          label: "Macro F1 Data Uji",
+          label: "Macro F1 data uji",
           value: "0.8819",
           delta: "+4.00 pp vs baseline",
         },
         {
-          label: "Kesamaan Prediksi INT8",
+          label: "Kesamaan prediksi INT8",
           value: "97.0%",
           delta: "3/100 berubah pada N=100",
         },
@@ -836,21 +836,21 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
     conclusion: {
       ...PROJECTS[2].conclusion,
       businessImpact:
-        "Mengecilkan model dari 268 MB menjadi 67.4 MB dan mempercepat respons CPU sebesar 31.7% memungkinkan perusahaan menjalankan pemantauan ulasan pelanggan di server CPU berbiaya rendah atau langsung di aplikasi perangkat tanpa perlu sewa GPU khusus. Memperbaiki pemotongan teks ulasan juga mencegah tim customer experience salah membaca komplain panjang yang dibuka dengan kalimat sopan namun berakhir kecewa.",
+        "Mengecilkan model dari 268 MB ke 67.4 MB dan memangkas latensi CPU 31.7% membuat analisis ulasan bisa berjalan di server CPU biasa atau langsung di perangkat tanpa GPU. Menggandakan batas token juga mencegah model salah menilai komplain panjang yang awalnya sopan lalu berubah negatif di bagian akhir.",
       tradeOffs: [
-        "Kompresi INT8 mengubah 3 dari 100 prediksi dibanding model FP32 penuh (97% kesamaan), kompromi kecil yang sangat sepadan untuk ukuran model 4x lebih ringkas dan inferensi 31.7% lebih cepat.",
+        "Kompresi INT8 mengubah 3 dari 100 prediksi dibanding model FP32 penuh (kesamaan 97%), dengan imbalan ukuran model 3.98x lebih kecil dan inferensi CPU 31.7% lebih cepat.",
       ],
       limitations: [
-        "Pengujian kecepatan dilakukan pada CPU 1-thread dengan 100 sampel ulasan, sehingga tetap perlu diverifikasi langsung di server produksi atau perangkat target sebelum rilis penuh.",
+        "Pengujian kecepatan dilakukan pada CPU 1-thread dengan 100 ulasan, sehingga tetap perlu diuji ulang di server produksi atau perangkat target sebelum rilis.",
       ],
     },
   },
   {
     ...PROJECTS[3],
-    title: "Asisten Dokumentasi RAG untuk Transformers dengan Evaluasi RAGAS",
-    domain: "Generative AI & Evaluasi LLM",
+    title: "Asisten dokumentasi RAG dengan evaluasi RAGAS",
+    domain: "Generative AI & evaluasi LLM",
     cardSummary:
-      "Asisten AI internal justru menurunkan produktivitas jika sering mengarang jawaban (halusinasi) yang dipercaya begitu saja oleh tim atau developer. Dengan menguji asisten dokumentasi LangChain RAG secara sistematis menggunakan RAGAS serta menggabungkan pencarian konteks lebih luas (top-k 6) dan aturan jawaban berbasis dokumen, tingkat keakuratan fakta (Faithfulness) melonjak dari 0.689 menjadi 0.975 — menghasilkan asisten yang jujur menolak menebak saat informasi tidak ada di dokumen.",
+      "Saya membangun asisten dokumentasi LangChain RAG dari 16 halaman dokumen Hugging Face Transformers dan mengujinya pada 30 pertanyaan dengan RAGAS. Memperluas pencarian dari top-k 3 ke 6 dan mengunci jawaban pada konteks menaikkan Faithfulness dari 0.689 ke 0.975, sehingga asisten berhenti mengarang saat jawaban tidak ada di dokumen.",
     headlineMetric: {
       value: "0.975",
       label: "Skor Faithfulness",
@@ -859,28 +859,28 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
     },
     switcherChart: {
       ...PROJECTS[3].switcherChart,
-      title: "Evaluasi RAGAS: Baseline vs. Top-k 6 + Grounded Prompt",
+      title: "Evaluasi RAGAS: baseline vs. top-k 6 + grounded prompt",
       subtitle:
-        "Menggabungkan pencarian lebih luas dan aturan grounding ketat mengangkat Faithfulness ke 0.975 dan Context Recall ke 0.580.",
+        "Pencarian lebih luas dan aturan grounding ketat menaikkan Faithfulness ke 0.975 dan Context Recall ke 0.580.",
       baselineLabel: "Baseline (top-k 3, prompt dasar)",
       finalLabel: "Final (top-k 6 + grounded prompt)",
       bars: [
         { metric: "Faithfulness", baseline: 0.689, final: 0.975 },
         { metric: "Context Recall", baseline: 0.44, final: 0.58 },
         { metric: "Answer Relevancy", baseline: 0.783, final: 0.666 },
-        { metric: "Rata-rata Keseluruhan", baseline: 0.637, final: 0.74 },
+        { metric: "Rata-rata keseluruhan", baseline: 0.637, final: 0.74 },
       ],
     },
     animation: {
       ...PROJECTS[3].animation,
       title: "Tuning pencarian RAG, gerbang grounding, dan evaluasi juri RAGAS",
       caption:
-        "Menggambarkan perluasan pencarian vektor dari top-k 3 ke 6, pembatasan jawaban hanya dari dokumen yang ditemukan (atau menolak dengan jujur), serta penilaian Faithfulness, Context Recall, dan Relevancy.",
+        "Menggambarkan perluasan pencarian vektor dari top-k 3 ke 6, pembatasan jawaban hanya dari dokumen yang ditemukan (atau menolak menjawab), serta penilaian Faithfulness, Context Recall, dan Relevancy.",
     },
     problem: {
       ...PROJECTS[3].problem,
       businessContext:
-        "Chatbot dokumentasi berbasis RAG sering terdengar meyakinkan saat dicoba sekilas, padahal diam-diam mengarang parameter API atau mengambil potongan dokumen yang tidak lengkap untuk pertanyaan teknis bertahap. Bagi asisten developer, jawaban halusinasi jauh lebih merugikan dibanding mengakui dokumen tidak tersedia karena engineer bisa langsung menyalin kode yang salah ke sistem. Tim membutuhkan alur evaluasi terukur yang mampu memisahkan masalah pencarian dokumen dari masalah halusinasi LLM.",
+        "Chatbot dokumentasi sering terlihat meyakinkan saat dicoba sekilas, padahal mengarang argumen API atau melewatkan sebagian jawaban pada pertanyaan bertahap. Saat developer langsung menyalin kode itu, jawaban salah memakan lebih banyak waktu daripada penolakan jujur. Sebelum mengubah prompt atau indeks, tim butuh evaluasi yang memisahkan error pencarian dari halusinasi LLM.",
       primaryMetric: "RAGAS Faithfulness, Context Recall, dan Answer Relevancy",
     },
     dataset: {
@@ -889,33 +889,33 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
         { label: "Halaman sumber", value: "16 dok" },
         { label: "Potongan bersih", value: "500" },
         { label: "Set uji sintetis", value: "30 Q&A" },
-        { label: "Sederhana / Kompleks", value: "10 / 20" },
+        { label: "Sederhana / kompleks", value: "10 / 20" },
       ],
       qualitySteps: [
-        "Membersihkan 11% noise markup web (blok lisensi dan tag situs) dari 16 dokumentasi resmi Hugging Face sebelum mengindeks 500 chunk.",
-        "Meninjau manual seluruh 30 pertanyaan uji RAGAS (10 sederhana, 20 multi-hop kompleks) dan tetap mempertahankan pertanyaan sulit agar skor evaluasi tetap realistis.",
+        "Membersihkan 11% noise markup web (blok lisensi dan tag situs) dari 16 halaman dokumen Hugging Face sebelum mengindeks 500 potongan teks.",
+        "Meninjau manual seluruh 30 pertanyaan uji RAGAS (10 sederhana, 20 multi-hop) dan mempertahankan soal sulit agar skor mencerminkan pemakaian nyata.",
       ],
     },
     pipeline: {
       ...PROJECTS[3].pipeline,
       stages: [
         {
-          stage: "1. Audit Baseline",
+          stage: "1. Audit baseline",
           method: "top-k 3 + prompt dasar mengungkap celah pencarian",
           rationale: PROJECTS[3].pipeline.stages[0].rationale,
         },
         {
-          stage: "2. Perluasan Retrieval",
+          stage: "2. Perluasan retrieval",
           method: "Menaikkan top-k dari 3 menjadi 6 potongan per pertanyaan",
           rationale: PROJECTS[3].pipeline.stages[1].rationale,
         },
         {
-          stage: "3. Grounding Ketat",
+          stage: "3. Grounding ketat",
           method: "Mengunci jawaban ke konteks atau menolak dengan aman",
           rationale: PROJECTS[3].pipeline.stages[2].rationale,
         },
         {
-          stage: "4. Gabungan & Audit Juri",
+          stage: "4. Gabungan & audit juri",
           method: "Menggabungkan top-k 6 + grounding & cek stabilitas juri LLM",
           rationale: PROJECTS[3].pipeline.stages[3].rationale,
         },
@@ -924,7 +924,7 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
     baseline: {
       ...PROJECTS[3].baseline,
       findings:
-        "Jawaban baseline terdengar relevan (0.783) tetapi sering keluar dari isi dokumen (Faithfulness 0.689, Recall 0.440); memperluas pencarian ke top-k 6 dengan grounding ketat mengangkat Faithfulness hingga 0.975.",
+        "Baseline top-k 3 terdengar relevan (0.783), tetapi sering menjawab di luar isi dokumen (Faithfulness 0.689, Recall 0.440). Memperluas pencarian ke top-k 6 dengan grounding ketat menaikkan Faithfulness ke 0.975 dan Context Recall ke 0.580.",
     },
     experiments: {
       ...PROJECTS[3].experiments,
@@ -946,7 +946,7 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
           refusals: "0 / 30 (0%)",
         },
         {
-          exp: "Pencarian Lebih Luas (top-k 6, prompt dasar)",
+          exp: "Pencarian lebih luas (top-k 6, prompt dasar)",
           faith: "0.820",
           recall: "0.563",
           relev: "0.796",
@@ -954,7 +954,7 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
           refusals: "0 / 30 (0%)",
         },
         {
-          exp: "Grounded Prompt (top-k 3)",
+          exp: "Grounded prompt (top-k 3)",
           faith: "0.906",
           recall: "0.460",
           relev: "0.623",
@@ -962,7 +962,7 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
           refusals: "7 / 30 (23.3%)",
         },
         {
-          exp: "Gabungan (top-k 6 + Grounded Prompt)",
+          exp: "Gabungan (top-k 6 + grounded prompt)",
           faith: "0.975",
           recall: "0.580",
           relev: "0.666",
@@ -975,21 +975,21 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
         "Menggabungkan top-k 6 dan grounding ketat menaikkan Faithfulness ke 0.975 keseluruhan (0.989 pada pertanyaan yang dijawab).",
       chartPoints: [
         { label: "Baseline (top-k 3)", value: 0.689 },
-        { label: "Pencarian Luas (top-k 6)", value: 0.82 },
-        { label: "Grounded Prompt", value: 0.906 },
-        { label: "Gabungan (top-k 6 + Grounding)", value: 0.975, highlight: true },
+        { label: "Pencarian luas (top-k 6)", value: 0.82 },
+        { label: "Grounded prompt", value: 0.906 },
+        { label: "Gabungan (top-k 6 + grounding)", value: 0.975, highlight: true },
       ],
     },
     finalResult: {
       ...PROJECTS[3].finalResult,
       keyNumbers: [
         {
-          label: "Faithfulness (Semua / Dijawab)",
+          label: "Faithfulness (semua / dijawab)",
           value: "0.975 / 0.989",
           delta: "+0.285 vs baseline",
         },
         {
-          label: "Context Recall (Semua / Dijawab)",
+          label: "Context Recall (semua / dijawab)",
           value: "0.580 / 0.705",
           delta: "+0.141 vs baseline",
         },
@@ -999,7 +999,7 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
           delta: "+0.103 vs baseline",
         },
         {
-          label: "Pertanyaan Membaik",
+          label: "Pertanyaan membaik",
           value: "19 / 30",
           delta: "4 turun, 7 stabil",
         },
@@ -1008,12 +1008,12 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
     conclusion: {
       ...PROJECTS[3].conclusion,
       businessImpact:
-        "Menaikkan keakuratan faktual dari 0.689 menjadi 0.975 melindungi tim engineering dan support dari instruksi karangan maupun potongan kode yang rusak. Alih-alih merilis chatbot tanpa pengujian yang membuang waktu debugging dan menurunkan kepercayaan pengguna, sistem evaluasi ini memberi standar kualitas yang jelas: jawaban akurat saat dokumentasi tersedia, dan penolakan jujur saat informasinya tidak ditemukan.",
+        "Kenaikan Faithfulness dari 0.689 ke 0.975 menurunkan risiko engineer menyalin parameter karangan atau potongan kode yang keliru. Pemilik produk juga mendapat aturan rilis yang tegas: asisten menjawab jika dokumennya ada, dan menolak jika tidak ditemukan.",
       tradeOffs: [
-        "Grounding ketat membuat asisten menolak menjawab 9 dari 30 pertanyaan (30%) ketika dokumen yang diambil kurang lengkap; jika tim lebih memilih jawaban parsial tanpa penolakan, opsi top-k 6 tanpa penolakan ketat bisa menjadi jalan tengah (Faithfulness 0.820, 0% penolakan).",
+        "Grounding ketat membuat asisten menolak 9 dari 30 pertanyaan (30%) saat dokumen yang diambil kurang lengkap. Jika tim lebih memilih jawaban parsial, konfigurasi top-k 6 tanpa aturan penolakan bisa dipakai (Faithfulness 0.820, 0% penolakan).",
       ],
       limitations: [
-        "Penilai otomatis berbasis LLM menunjukkan pergeseran rata-rata hingga 0.024 antar pengulangan (dan lebih besar pada item tunggal), sehingga di produksi skor RAGAS tetap perlu didampingi pengecekan manual berkala.",
+        "Penilai otomatis berbasis LLM bergeser rata-rata hingga 0.024 antar pengulangan (dan lebih besar pada item tunggal), sehingga di produksi skor RAGAS tetap perlu didampingi pengecekan manual berkala.",
       ],
     },
   },

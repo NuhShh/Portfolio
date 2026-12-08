@@ -5,7 +5,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Nuh Priyonggo | Data Science Portfolio",
   description:
-    "Data Science portfolio of Nuh Priyonggo featuring four end-to-end projects: customer churn prediction, custom CNN image classification, LoRA and ONNX INT8 sentiment classification, and RAG evaluation with RAGAS.",
+    "Data Science portfolio of Nuh Priyonggo with four projects: customer churn prediction, custom CNN image classification, LoRA and ONNX INT8 sentiment classification, and RAG evaluation with RAGAS.",
 };
 
 export default function RootLayout({
