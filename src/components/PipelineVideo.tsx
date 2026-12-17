@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { Pause, Play } from "lucide-react";
+import { Maximize2, Pause, Play } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
 import { UI_COPY } from "@/data/i18n";
 
@@ -16,6 +16,7 @@ interface PipelineVideoProps {
   title: string;
   caption: string;
   stages?: PipelineStageItem[];
+  children?: React.ReactNode;
 }
 
 /**
@@ -36,10 +37,10 @@ function getStageIndex(time: number, count: number): number {
 }
 
 /**
- * Interactive pipeline illustration player:
- * - Autoplays smoothly while in viewport, pauses off-screen and under reduced motion
- * - No hover-freeze (pointer hovering never interrupts playback)
- * - Syncs active highlight across the 4 stage cards and lets users click any stage to jump
+ * Interactive above-the-fold pipeline showcase player:
+ * - Pairs project context (children) beside a laptop-sized 16:9 HyperFrames video
+ * - Autoplays smoothly while visible, supports Play/Pause + Fullscreen
+ * - Syncs active highlight across the 4 clickable stage cards directly underneath
  */
 export function PipelineVideo({
   mp4,
@@ -47,6 +48,7 @@ export function PipelineVideo({
   title,
   caption,
   stages = [],
+  children,
 }: PipelineVideoProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -95,9 +97,9 @@ export function PipelineVideo({
 
     const syncState = () => {
       const dur = v.duration && Number.isFinite(v.duration) ? v.duration : 10.2;
-      const t = v.currentTime || 0;
-      setProgress(Math.min(1, Math.max(0, t / dur)));
-      setActiveStage(getStageIndex(t, stages.length));
+      const cur = v.currentTime || 0;
+      setProgress(Math.min(1, Math.max(0, cur / dur)));
+      setActiveStage(getStageIndex(cur, stages.length));
     };
 
     let rafId = 0;
@@ -134,34 +136,67 @@ export function PipelineVideo({
     }
   };
 
-  return (
-    <div ref={containerRef} className="pipeline-interactive">
-      <figure className="pipeline-film">
-        <div className="pipeline-film__bar">
-          <div className="pipeline-film__title">{title}</div>
-          {!reducedMotion && (
+  const handleFullscreen = () => {
+    const v = videoRef.current as
+      | (HTMLVideoElement & { webkitEnterFullscreen?: () => void })
+      | null;
+    if (!v) return;
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {});
+      return;
+    }
+    if (v.requestFullscreen) {
+      v.requestFullscreen().catch(() => {});
+    } else if (v.webkitEnterFullscreen) {
+      v.webkitEnterFullscreen();
+    }
+  };
+
+  const playerMarkup = (
+    <figure className="pipeline-film pipeline-film--hero">
+      <div className="pipeline-film__stage">
+        <div className="pipeline-film__bar pipeline-film__bar--hero">
+          <div className="pipeline-film__title-wrap">
+            <span className="pipeline-film__dot" aria-hidden="true" />
+            <span className="pipeline-film__title pipeline-film__title--hero">
+              {title}
+            </span>
+          </div>
+
+          <div className="pipeline-film__actions">
+            {!reducedMotion && (
+              <button
+                type="button"
+                className="pipeline-film__ctrl"
+                onClick={() => setUserPaused((p) => !p)}
+                aria-pressed={userPaused}
+              >
+                {userPaused ? (
+                  <>
+                    <Play size={14} aria-hidden="true" />
+                    <span>{t.play}</span>
+                  </>
+                ) : (
+                  <>
+                    <Pause size={14} aria-hidden="true" />
+                    <span>{t.pause}</span>
+                  </>
+                )}
+              </button>
+            )}
             <button
               type="button"
-              className="btn btn--compact btn--on-ink"
-              onClick={() => setUserPaused((p) => !p)}
-              aria-pressed={userPaused}
+              className="pipeline-film__ctrl pipeline-film__ctrl--icon"
+              onClick={handleFullscreen}
+              aria-label={t.fullscreen}
+              title={t.fullscreen}
             >
-              {userPaused ? (
-                <>
-                  <Play size={16} aria-hidden="true" />
-                  <span>{t.play}</span>
-                </>
-              ) : (
-                <>
-                  <Pause size={16} aria-hidden="true" />
-                  <span>{t.pause}</span>
-                </>
-              )}
+              <Maximize2 size={14} aria-hidden="true" />
             </button>
-          )}
+          </div>
         </div>
 
-        <div className="pipeline-film__frame">
+        <div className="pipeline-film__frame pipeline-film__frame--hero">
           <video
             ref={videoRef}
             className="pipeline-film__video"
@@ -181,12 +216,32 @@ export function PipelineVideo({
             />
           </div>
         </div>
+      </div>
 
-        <figcaption className="pipeline-film__caption">{caption}</figcaption>
-      </figure>
+      <figcaption className="pipeline-film__caption pipeline-film__caption--hero">
+        {caption}
+      </figcaption>
+    </figure>
+  );
+
+  return (
+    <div ref={containerRef} className="pipeline-interactive">
+      {children ? (
+        <div className="case-hero__split">
+          <div className="case-hero__info">{children}</div>
+          <div className="case-hero__media hero-enter hero-enter--card">
+            {playerMarkup}
+          </div>
+        </div>
+      ) : (
+        playerMarkup
+      )}
 
       {stages.length > 0 && (
-        <ol className="pipeline-strip" aria-label="Interactive pipeline steps">
+        <ol
+          className="pipeline-strip pipeline-strip--light"
+          aria-label="Interactive pipeline steps"
+        >
           {stages.map((st, idx) => {
             const isActive = idx === activeStage;
             return (
@@ -194,10 +249,15 @@ export function PipelineVideo({
                 <button
                   type="button"
                   onClick={() => handleSeekStage(idx)}
-                  className={`pipeline-strip__step ${isActive ? "pipeline-strip__step--active" : ""}`}
+                  className={`pipeline-strip__step pipeline-strip__step--light ${
+                    isActive ? "pipeline-strip__step--light-active" : ""
+                  }`}
                   aria-current={isActive ? "step" : undefined}
                 >
-                  <span className="pipeline-strip__name">{st.stage}</span>
+                  <span className="pipeline-strip__head">
+                    <span className="pipeline-strip__num">0{idx + 1}</span>
+                    <span className="pipeline-strip__name">{st.stage}</span>
+                  </span>
                   <span className="pipeline-strip__method">{st.method}</span>
                 </button>
               </li>

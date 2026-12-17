@@ -66,12 +66,12 @@ export function AlmanacGroupedBarChart({
   const { ref, inView } = useChartInView();
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
-  const rowHeight = 76;
-  const topPad = 14;
-  const bottomPad = 32;
-  const leftPad = 6;
-  const rightPad = 76;
-  const chartW = 458;
+  const rowHeight = 64;
+  const topPad = 10;
+  const bottomPad = 28;
+  const leftPad = 4;
+  const rightPad = 92;
+  const chartW = 664;
   const totalW = leftPad + chartW + rightPad;
   const totalH = topPad + bars.length * rowHeight + bottomPad;
 
@@ -171,23 +171,23 @@ export function AlmanacGroupedBarChart({
               />
               <text
                 x={leftPad}
-                y={y + 14}
+                y={y + 13}
                 className="svg-label svg-label--strong"
               >
                 {b.metric}
               </text>
               <rect
                 x={leftPad}
-                y={y + 22}
+                y={y + 20}
                 width={baseW}
-                height={15}
-                rx={1}
+                height={12}
+                rx={4}
                 className="svg-bar svg-bar--muted"
-                style={{ transitionDelay: `${i * 70}ms` }}
+                style={{ transitionDelay: `${i * 55}ms` }}
               />
               <text
                 x={leftPad + baseW + 8}
-                y={y + 34}
+                y={y + 30}
                 className="svg-val--muted"
               >
                 {formatVal(b.baseline)}
@@ -195,16 +195,16 @@ export function AlmanacGroupedBarChart({
 
               <rect
                 x={leftPad}
-                y={y + 41}
+                y={y + 36}
                 width={finalW}
-                height={15}
-                rx={1}
+                height={12}
+                rx={4}
                 className="svg-bar svg-bar--accent"
-                style={{ transitionDelay: `${i * 70 + 90}ms` }}
+                style={{ transitionDelay: `${i * 55 + 70}ms` }}
               />
               <text
                 x={leftPad + finalW + 8}
-                y={y + 53}
+                y={y + 46}
                 className="svg-val--ink"
               >
                 {formatVal(b.final)}
@@ -238,12 +238,12 @@ export function AlmanacSeriesBarChart({
   const { ref, inView } = useChartInView();
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
-  const rowHeight = 56;
-  const topPad = 12;
-  const bottomPad = 32;
-  const leftPad = 6;
-  const rightPad = 88;
-  const chartW = 446;
+  const rowHeight = 50;
+  const topPad = 10;
+  const bottomPad = 28;
+  const leftPad = 4;
+  const rightPad = 100;
+  const chartW = 656;
   const totalW = leftPad + chartW + rightPad;
   const totalH = topPad + points.length * rowHeight + bottomPad;
 
@@ -335,16 +335,16 @@ export function AlmanacSeriesBarChart({
               </text>
               <rect
                 x={leftPad}
-                y={y + 22}
+                y={y + 20}
                 width={barW}
-                height={18}
-                rx={1}
+                height={14}
+                rx={4}
                 className={`svg-bar ${pt.highlight ? "svg-bar--accent" : "svg-bar--muted"}`}
-                style={{ transitionDelay: `${i * 75}ms` }}
+                style={{ transitionDelay: `${i * 55}ms` }}
               />
               <text
                 x={leftPad + barW + 8}
-                y={y + 36}
+                y={y + 32}
                 className={pt.highlight ? "svg-val--ink" : "svg-val--muted"}
               >
                 {formatVal(pt.value)}

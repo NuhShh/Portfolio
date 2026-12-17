@@ -71,11 +71,13 @@ export interface UiCopy {
     nextProject: string;
     play: string;
     pause: string;
+    fullscreen: string;
     cmBaseline: string;
     cmFinal: string;
     cmCorner: string;
     cmPredPrefix: string;
     cmActualPrefix: string;
+    swipeTable: string;
   };
   footer: {
     contactHeading: string;
@@ -147,11 +149,13 @@ export const UI_COPY: Record<Language, UiCopy> = {
       nextProject: "Next project",
       play: "Play",
       pause: "Pause",
+      fullscreen: "Fullscreen",
       cmBaseline: "Baseline (validation)",
       cmFinal: "Tuned model (validation)",
       cmCorner: "Actual / Predicted",
       cmPredPrefix: "Pred:",
       cmActualPrefix: "Actual:",
+      swipeTable: "Swipe to view all columns →",
     },
     footer: {
       contactHeading: "Contact",
@@ -222,11 +226,13 @@ export const UI_COPY: Record<Language, UiCopy> = {
       nextProject: "Proyek berikutnya",
       play: "Putar",
       pause: "Jeda",
+      fullscreen: "Layar penuh",
       cmBaseline: "Baseline (validasi)",
       cmFinal: "Model akhir (validasi)",
       cmCorner: "Aktual / Prediksi",
       cmPredPrefix: "Pred:",
       cmActualPrefix: "Aktual:",
+      swipeTable: "Geser untuk lihat semua kolom →",
     },
     footer: {
       contactHeading: "Kontak",
@@ -327,10 +333,10 @@ const SKILL_GROUPS_ID: SkillGroup[] = [
 const PROJECTS_ID: ProjectCaseStudy[] = [
   {
     ...PROJECTS[0],
-    title: "Prediksi churn pelanggan dengan SMOTE bebas kebocoran dan Optuna",
+    title: "Prediksi Churn Pelanggan dengan Optuna",
     domain: "Machine learning tabular",
     cardSummary:
-      "Saya membangun model prediksi churn untuk menandai pelanggan yang berisiko berhenti berlangganan lebih awal. Menjalankan SMOTE di dalam cross-validation agar bebas kebocoran data dan menyetel Random Forest lewat Optuna menaikkan recall churn dari 55.90% ke 71.43% pada data uji baru.",
+      "Saya membangun model prediksi churn untuk menandai pelanggan yang berisiko berhenti berlangganan lebih awal. Menyeimbangkan data latih dengan SMOTE dan menyetel hyperparameter Random Forest lewat 200 percobaan Optuna menaikkan recall churn dari 55.90% ke 71.43% pada data uji baru.",
     headlineMetric: {
       value: "71.43%",
       label: "Recall data uji",
@@ -340,7 +346,7 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
       ...PROJECTS[0].switcherChart,
       title: "Baseline vs. Random Forest hasil tuning Optuna (data validasi)",
       subtitle:
-        "Recall naik 15,28 poin persentase dan F1-Score naik dari 0.564 ke 0.593.",
+        "Recall naik 15,28 poin persentase dan F1-Score naik dari 56.39% ke 59.33%.",
       baselineLabel: "Baseline RF + SMOTE",
       finalLabel: "RF tuning Optuna + SMOTE",
       bars: [
@@ -352,9 +358,9 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
     },
     animation: {
       ...PROJECTS[0].animation,
-      title: "Alur 5-fold cross-validation dan tuning SMOTE bebas kebocoran data",
+      title: "Penyeimbangan SMOTE dan optimasi recall 200 percobaan Optuna",
       caption:
-        "Oversampling SMOTE hanya berjalan di dalam tiap training fold selama 200 percobaan Optuna supaya skor validasi dan uji bebas dari data leakage.",
+        "Menyeimbangkan data churn dengan SMOTE di dalam training fold lalu menjalankan 200 percobaan Optuna untuk mengangkat recall data uji dari 55.90% ke 71.43%.",
     },
     problem: {
       ...PROJECTS[0].problem,
@@ -379,7 +385,7 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
       ...PROJECTS[0].pipeline,
       stages: [
         {
-          stage: "1. Split bebas bocor",
+          stage: "1. Pemisahan data",
           method: "64% train, 16% validasi, 20% data uji terpisah",
           rationale: PROJECTS[0].pipeline.stages[0].rationale,
         },
@@ -485,7 +491,7 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
   },
   {
     ...PROJECTS[1],
-    title: "Klasifikasi gambar 75 spesies kupu-kupu dengan custom CNN",
+    title: "Klasifikasi Gambar 75 Spesies Kupu-Kupu dengan Custom CNN",
     domain: "Computer vision & deep learning",
     cardSummary:
       "Saya melatih custom CNN dengan TensorFlow/Keras dari nol untuk mengenali 75 spesies kupu-kupu dari 6.499 foto. Penambahan augmentasi, regularisasi L2, pooling lebih dalam, dan He initialization menaikkan akurasi validasi dari 54.00% ke 74.92% sambil memangkas parameter model 36.6% (dari 8.50M ke 5.39M).",
@@ -667,7 +673,7 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
   },
   {
     ...PROJECTS[2],
-    title: "Klasifikasi sentimen di CPU dengan LoRA dan kuantisasi ONNX INT8",
+    title: "Klasifikasi Sentimen CPU dengan LoRA dan Kuantisasi ONNX INT8",
     domain: "NLP & edge AI deployment",
     cardSummary:
       "Saya melakukan fine-tuning DistilBERT pada ulasan IMDb dengan LoRA (1.09% parameter) lalu mengompresinya ke ONNX INT8 untuk CPU. Menaikkan batas panjang ulasan dari 128 ke 256 token mengangkat test F1 dari 0.8419 ke 0.8819, sedangkan kuantisasi INT8 mengecilkan model 3.98x (jadi 67.4 MB) dan memangkas latensi CPU 31.7%.",
@@ -847,7 +853,7 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
   },
   {
     ...PROJECTS[3],
-    title: "Asisten dokumentasi RAG dengan evaluasi RAGAS",
+    title: "Asisten Dokumentasi RAG dengan Evaluasi RAGAS",
     domain: "Generative AI & evaluasi LLM",
     cardSummary:
       "Saya membangun asisten dokumentasi LangChain RAG dari 16 halaman dokumen Hugging Face Transformers dan mengujinya pada 30 pertanyaan dengan RAGAS. Memperluas pencarian dari top-k 3 ke 6 dan mengunci jawaban pada konteks menaikkan Faithfulness dari 0.689 ke 0.975, sehingga asisten berhenti mengarang saat jawaban tidak ada di dokumen.",

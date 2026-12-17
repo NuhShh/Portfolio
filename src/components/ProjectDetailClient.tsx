@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { LetterFooter, Masthead } from "@/components/Chrome";
 import {
   AlmanacGroupedBarChart,
@@ -10,9 +10,7 @@ import {
   ConfusionMatrixBlock,
 } from "@/components/AlmanacCharts";
 import { PipelineVideo } from "@/components/PipelineVideo";
-import { AnimatedMetric } from "@/components/AnimatedMetric";
 import { Reveal } from "@/components/Reveal";
-import { HeroDataField } from "@/components/HeroDataField";
 import { useLanguage } from "@/components/LanguageProvider";
 import { getPortfolioContent } from "@/data/i18n";
 
@@ -31,9 +29,8 @@ export function ProjectDetailClient({ slug }: { slug: string }) {
     <>
       <Masthead isDetail />
       <main id="main">
-        {/* 1. Concise Project Header */}
+        {/* 1. Above-the-Fold Hero + HyperFrames Pipeline Video Showcase */}
         <section className="case-hero" aria-labelledby="case-title">
-          <HeroDataField />
           <div className="container case-hero__content">
             <Link
               href="/#projects"
@@ -47,63 +44,41 @@ export function ProjectDetailClient({ slug }: { slug: string }) {
               <span>{t.allProjects}</span>
             </Link>
 
-            <div className="case-hero__grid">
-              <div>
-                <h1
-                  id="case-title"
-                  className="case-hero__title hero-enter hero-enter--2"
-                >
-                  {project.title}
-                </h1>
-                <p className="case-hero__lead hero-enter hero-enter--3">
-                  {project.cardSummary}
-                </p>
-                <ul
-                  className="tool-list case-hero__tools hero-enter hero-enter--4"
-                  aria-label="Tools and libraries used"
-                >
-                  {project.tools.map((tool) => (
-                    <li key={tool} className="tool-tag">
-                      {tool}
-                    </li>
-                  ))}
-                </ul>
+            <PipelineVideo
+              mp4={project.animation.mp4}
+              poster={project.animation.poster}
+              title={project.animation.title}
+              caption={project.animation.caption}
+              stages={project.pipeline.stages}
+            >
+              <h1
+                id="case-title"
+                className="case-hero__title hero-enter hero-enter--2"
+              >
+                {project.title}
+              </h1>
+              <p className="case-hero__lead hero-enter hero-enter--3">
+                {project.cardSummary}
+              </p>
+
+              <div className="case-hero__statbox case-hero__statbox--inline hero-enter hero-enter--4">
+                <span className="case-hero__stat-val">
+                  {project.headlineMetric.value}
+                </span>
+                <div className="case-hero__stat-meta">
+                  <span className="case-hero__stat-label">
+                    {project.headlineMetric.label}
+                  </span>
+                  <span className="case-hero__stat-ctx">
+                    {project.headlineMetric.context}
+                  </span>
+                </div>
               </div>
 
-              <div className="case-hero__statbox hero-enter hero-enter--card">
-                <AnimatedMetric
-                  value={project.headlineMetric.value}
-                  className="case-hero__stat-val"
-                />
-                <span className="case-hero__stat-label">
-                  {project.headlineMetric.label}
-                </span>
-                <span className="case-hero__stat-ctx">
-                  {project.headlineMetric.context}
-                </span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 2. Visual Pipeline Illustration */}
-        <section
-          className="detail-section"
-          aria-labelledby="pipeline-video-heading"
-        >
-          <div className="band band--ink">
-            <div className="container">
-              <h2 id="pipeline-video-heading" className="visually-hidden">
-                Visual pipeline walkthrough
-              </h2>
-              <PipelineVideo
-                mp4={project.animation.mp4}
-                poster={project.animation.poster}
-                title={project.animation.title}
-                caption={project.animation.caption}
-                stages={project.pipeline.stages}
-              />
-            </div>
+              <p className="case-hero__tools-line hero-enter hero-enter--4">
+                {project.tools.join(" · ")}
+              </p>
+            </PipelineVideo>
           </div>
         </section>
 
@@ -164,6 +139,9 @@ export function ProjectDetailClient({ slug }: { slug: string }) {
 
             <Reveal delay={50}>
               <div className="data-sheet">
+                <div className="table-scroll__hint" aria-hidden="true">
+                  {t.swipeTable}
+                </div>
                 <div className="table-scroll">
                   <table className="data-table">
                     <thead>
@@ -274,24 +252,30 @@ export function ProjectDetailClient({ slug }: { slug: string }) {
 
           <div className="container">
             <nav className="case-pager" aria-label="Other projects">
-              <div className="case-pager__item">
-                <span className="case-pager__label">{t.prevProject}</span>
-                <Link
-                  href={`/projects/${prevProject.slug}`}
-                  className="case-pager__link"
-                >
-                  {prevProject.index} {prevProject.title}
-                </Link>
-              </div>
-              <div className="case-pager__item">
-                <span className="case-pager__label">{t.nextProject}</span>
-                <Link
-                  href={`/projects/${nextProject.slug}`}
-                  className="case-pager__link"
-                >
-                  {nextProject.index} {nextProject.title}
-                </Link>
-              </div>
+              <Link
+                href={`/projects/${prevProject.slug}`}
+                className="case-pager__card"
+              >
+                <span className="case-pager__label">
+                  <ArrowLeft size={14} aria-hidden="true" />
+                  <span>{t.prevProject}</span>
+                </span>
+                <span className="case-pager__link">
+                  {prevProject.index} &middot; {prevProject.title}
+                </span>
+              </Link>
+              <Link
+                href={`/projects/${nextProject.slug}`}
+                className="case-pager__card case-pager__card--next"
+              >
+                <span className="case-pager__label">
+                  <span>{t.nextProject}</span>
+                  <ArrowRight size={14} aria-hidden="true" />
+                </span>
+                <span className="case-pager__link">
+                  {nextProject.index} &middot; {nextProject.title}
+                </span>
+              </Link>
             </nav>
           </div>
         </section>

@@ -7,7 +7,7 @@ import { UI_COPY } from "@/data/i18n";
 
 interface CopyEmailButtonProps {
   email: string;
-  variant?: "button" | "inline";
+  variant?: "button" | "inline" | "ghost";
 }
 
 export function CopyEmailButton({
@@ -57,6 +57,29 @@ export function CopyEmailButton({
           <>
             <Copy size={13} aria-hidden="true" />
             <span>{t.copyShort}</span>
+          </>
+        )}
+      </button>
+    );
+  }
+
+  if (variant === "ghost") {
+    return (
+      <button
+        type="button"
+        onClick={handleCopy}
+        className={`hero__link-btn ${copied ? "hero__link-btn--copied" : ""}`}
+        aria-live="polite"
+      >
+        {copied ? (
+          <>
+            <Check size={15} aria-hidden="true" />
+            <span>{t.emailCopied}</span>
+          </>
+        ) : (
+          <>
+            <Copy size={15} aria-hidden="true" />
+            <span>{t.copyEmail}</span>
           </>
         )}
       </button>

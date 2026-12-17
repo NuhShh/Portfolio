@@ -159,7 +159,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
   {
     slug: "customer-churn-prediction",
     index: "01",
-    title: "Subscription churn prediction with leak-free SMOTE and Optuna",
+    title: "Subscription Churn Prediction with Optuna",
     shortTitle: "Churn",
     domain: "Tabular machine learning",
     year: "2026",
@@ -181,9 +181,9 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "VIF",
     ],
     cardSummary:
-      "Built a churn classifier to flag subscribers likely to cancel before they leave. Running SMOTE inside cross-validation to prevent data leakage and tuning Random Forest with Optuna lifted churn recall from 55.90% to 71.43% on unseen test customers.",
+      "Built a churn classifier to flag subscribers likely to cancel before they leave. Balancing training folds with SMOTE and optimizing Random Forest hyperparameters with Optuna lifted churn recall from 55.90% to 71.43% on unseen test customers.",
     businessSummary:
-      "Built a leak-free churn prediction pipeline to flag at-risk subscribers early. I dropped collinear features with VIF, ran SMOTE only inside five-fold cross-validation, and tuned a Random Forest for Recall with Optuna. Churn recall rose from 55.90% to 71.18% on validation and held at 71.43% on the unseen test set.",
+      "Built a churn prediction pipeline to flag at-risk subscribers early. After pruning collinear features with VIF and balancing training folds with SMOTE, tuning Random Forest for Recall across 200 Optuna trials lifted churn recall from 55.90% to 71.18% on validation and held at 71.43% on the unseen test set.",
     headlineMetric: {
       value: "71.43%",
       label: "Test set recall",
@@ -191,7 +191,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     },
     switcherChart: {
       title: "Baseline vs. Optuna-tuned Random Forest (validation set)",
-      subtitle: "Recall rose by 15.28 percentage points while F1 moved from 0.564 to 0.593.",
+      subtitle: "Recall rose by 15.28 percentage points while F1 moved from 56.39% to 59.33%.",
       unit: "%",
       maxValue: 100,
       baselineLabel: "Baseline RF + SMOTE",
@@ -206,9 +206,9 @@ export const PROJECTS: ProjectCaseStudy[] = [
     animation: {
       mp4: "/animations/churn-pipeline.mp4",
       poster: "/animations/churn-pipeline-poster.png",
-      title: "Leak-free five-fold cross-validation and SMOTE tuning pipeline",
+      title: "SMOTE balancing and 200-trial Optuna recall optimization",
       caption:
-        "SMOTE oversampling runs only inside each training fold across 200 Optuna trials so validation and test metrics stay uncontaminated.",
+        "Balances imbalanced churn folds with in-fold SMOTE and runs 200 Optuna trials to lift unseen-test churn recall from 55.90% to 71.43%.",
       durationSec: 12,
     },
     problem: {
@@ -243,7 +243,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
         "Strict train, validation, and test isolation before VIF pruning, in-fold SMOTE, and Optuna tuning.",
       stages: [
         {
-          stage: "1. Leak-free split",
+          stage: "1. Stratified split",
           method: "64% train, 16% validation, 20% unseen test",
           rationale:
             "Keeps 1,376 unseen test records untouched until final evaluation and reserves 1,101 validation rows for tuning comparison.",
@@ -364,7 +364,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
   {
     slug: "butterfly-species-cnn",
     index: "02",
-    title: "75-species butterfly image classifier with a custom CNN",
+    title: "75-Species Butterfly Classifier with a Custom CNN",
     shortTitle: "Butterfly CNN",
     domain: "Computer vision and deep learning",
     year: "2026",
@@ -593,7 +593,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
   {
     slug: "edge-sentiment-lora-onnx",
     index: "03",
-    title: "CPU sentiment classifier with LoRA and ONNX INT8 quantization",
+    title: "CPU Sentiment Classifier with LoRA and ONNX INT8 Quantization",
     shortTitle: "Edge NLP",
     domain: "NLP and edge AI deployment",
     year: "2026",
@@ -836,7 +836,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
   {
     slug: "rag-evaluation-ragas",
     index: "04",
-    title: "RAG documentation assistant evaluated with RAGAS",
+    title: "RAG Documentation Assistant Evaluated with RAGAS",
     shortTitle: "RAG Eval",
     domain: "Generative AI and LLM evaluation",
     year: "2026",

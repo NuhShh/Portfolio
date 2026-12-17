@@ -48,15 +48,16 @@ export function AnimatedMetric({ value, className = "" }: AnimatedMetricProps) {
     const runCountUp = () => {
       if (hasAnimated.current) return;
       hasAnimated.current = true;
-      const duration = 640;
+      const duration = 340;
       const start = performance.now();
+      const startVal = parsed.num * 0.72;
 
       const step = (now: number) => {
         const elapsed = now - start;
         const progress = Math.min(1, elapsed / duration);
-        // Cubic ease-out
+        // Cubic ease-out from 72% -> 100% for snappy, accurate-feeling motion
         const eased = 1 - Math.pow(1 - progress, 3);
-        const current = parsed.num * eased;
+        const current = startVal + (parsed.num - startVal) * eased;
         setDisplay(
           `${parsed.prefix}${current.toFixed(parsed.decimals)}${parsed.suffix}`
         );

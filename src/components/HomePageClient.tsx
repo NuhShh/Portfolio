@@ -2,12 +2,11 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, Github, Linkedin } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Github, Linkedin } from "lucide-react";
 import { LetterFooter, Masthead } from "@/components/Chrome";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
-import { AnimatedMetric } from "@/components/AnimatedMetric";
 import { Reveal } from "@/components/Reveal";
-import { HeroDataField } from "@/components/HeroDataField";
+import { ProjectThreeScene } from "@/components/ProjectThreeScene";
 import { useLanguage } from "@/components/LanguageProvider";
 import { getPortfolioContent } from "@/data/i18n";
 
@@ -28,13 +27,60 @@ export function HomePageClient() {
     <>
       <Masthead />
       <main id="main">
-        {/* Section 1: Profile Hero */}
+        {/* Section 1: Crisp Architectural Daylight Hero */}
         <section className="hero" aria-labelledby="hero-heading">
-          <HeroDataField />
+          <div className="hero__drafting" aria-hidden="true">
+            <div className="hero__dots" />
+            <svg
+              className="hero__plot"
+              viewBox="0 0 1440 540"
+              fill="none"
+              preserveAspectRatio="xMidYMax slice"
+            >
+              {/* Subtle architectural guide rails */}
+              <line x1="860" y1="0" x2="860" y2="540" stroke="#111318" strokeOpacity="0.045" strokeWidth="1" />
+              <line x1="1260" y1="0" x2="1260" y2="540" stroke="#111318" strokeOpacity="0.045" strokeWidth="1" />
+              <line x1="0" y1="468" x2="1440" y2="468" stroke="#111318" strokeOpacity="0.06" strokeWidth="1" />
+
+              {/* Crisp monochrome printed statistical density curves (Swiss editorial print, zero neon glow) */}
+              <g className="hero__ridges" stroke="#111318" fill="none">
+                <path
+                  d="M 520 468 C 650 468, 720 458, 815 412 C 885 378, 930 330, 1005 330 C 1080 330, 1130 398, 1215 446 C 1275 466, 1345 468, 1440 468"
+                  strokeOpacity="0.09"
+                  strokeWidth="1.25"
+                />
+                <path
+                  d="M 600 468 C 725 468, 810 452, 910 388 C 980 342, 1035 274, 1118 274 C 1198 274, 1255 376, 1335 442 C 1375 464, 1408 468, 1440 468"
+                  strokeOpacity="0.11"
+                  strokeWidth="1.25"
+                />
+                <path
+                  d="M 700 468 C 820 468, 915 446, 1020 386 C 1095 344, 1155 298, 1228 298 C 1295 298, 1345 384, 1405 448 C 1420 462, 1432 468, 1440 468"
+                  strokeOpacity="0.07"
+                  strokeWidth="1.1"
+                  strokeDasharray="4 5"
+                />
+              </g>
+
+              {/* Minimalist drafting baseline ticks */}
+              <g stroke="#111318" strokeOpacity="0.14" strokeWidth="1">
+                <line x1="700" y1="468" x2="700" y2="476" />
+                <line x1="860" y1="468" x2="860" y2="478" />
+                <line x1="1020" y1="468" x2="1020" y2="476" />
+                <line x1="1180" y1="468" x2="1180" y2="476" />
+                <line x1="1260" y1="468" x2="1260" y2="478" />
+                <line x1="1340" y1="468" x2="1340" y2="476" />
+              </g>
+            </svg>
+          </div>
           <div className="container hero__inner hero__inner--profile">
             <div className="hero__copy">
-              <div className="hero__role hero-enter hero-enter--1">
-                {profile.role}
+              <div className="hero__eyebrow hero-enter hero-enter--1">
+                <span>{profile.role}</span>
+                <span className="hero__eyebrow-sep" aria-hidden="true">
+                  &middot;
+                </span>
+                <span>{ui.hero.metaLocationVal}</span>
               </div>
               <h1
                 id="hero-heading"
@@ -55,65 +101,50 @@ export function HomePageClient() {
                     aria-hidden="true"
                   />
                 </a>
-                <a
-                  href={profile.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn"
-                >
-                  <Linkedin size={16} aria-hidden="true" />
-                  <span>LinkedIn</span>
-                </a>
-                <a
-                  href={profile.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn"
-                >
-                  <Github size={16} aria-hidden="true" />
-                  <span>GitHub</span>
-                </a>
-                <CopyEmailButton email={profile.email} />
+
+                <div className="hero__links">
+                  <a
+                    href={profile.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hero__link-btn"
+                  >
+                    <Linkedin size={15} aria-hidden="true" />
+                    <span>LinkedIn</span>
+                  </a>
+                  <a
+                    href={profile.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hero__link-btn"
+                  >
+                    <Github size={15} aria-hidden="true" />
+                    <span>GitHub</span>
+                  </a>
+                  <CopyEmailButton email={profile.email} variant="ghost" />
+                </div>
               </div>
             </div>
 
-            <div className="profile-sheet hero-enter hero-enter--card">
-              <figure className="profile-sheet__figure">
+            <div className="profile-portrait hero-enter hero-enter--card">
+              <figure className="profile-portrait__figure">
                 <img
                   src={profile.portrait.src}
                   width={profile.portrait.width}
                   height={profile.portrait.height}
                   alt={profile.portrait.alt}
-                  className="profile-sheet__img"
+                  className="profile-portrait__img"
                   fetchPriority="high"
                 />
               </figure>
-              <dl className="profile-sheet__meta">
-                <div className="profile-sheet__row">
-                  <dt>{ui.hero.metaLocation}</dt>
-                  <dd>{ui.hero.metaLocationVal}</dd>
-                </div>
-                <div className="profile-sheet__row">
-                  <dt>{ui.hero.metaEducation}</dt>
-                  <dd>{ui.hero.metaEducationVal}</dd>
-                </div>
-                <div className="profile-sheet__row">
-                  <dt>{ui.hero.metaBootcamp}</dt>
-                  <dd>{ui.hero.metaBootcampVal}</dd>
-                </div>
-                <div className="profile-sheet__row">
-                  <dt>{ui.hero.metaLanguages}</dt>
-                  <dd>{ui.hero.metaLanguagesVal}</dd>
-                </div>
-              </dl>
             </div>
           </div>
         </section>
 
-        {/* Section 2: Selected Projects */}
+        {/* Section 2: Selected Projects with Cohesive HyperFrames Previews */}
         <section
           id="projects"
-          className="section section--gap-std section--dotgrid"
+          className="section section--gap-std section--paper"
           aria-labelledby="projects-heading"
         >
           <div className="container">
@@ -126,8 +157,12 @@ export function HomePageClient() {
 
             <div className="case-index">
               {projects.map((project, idx) => (
-                <Reveal key={project.slug} delay={idx * 55}>
+                <Reveal key={project.slug} delay={idx * 45}>
                   <article className="case-row">
+                    <div className="case-row__visual">
+                      <ProjectThreeScene slug={project.slug} />
+                    </div>
+
                     <div className="case-row__main">
                       <div className="case-row__title-line">
                         <span className="case-row__idx">{project.index}</span>
@@ -141,42 +176,37 @@ export function HomePageClient() {
                         </h3>
                       </div>
 
-                      <ul className="tool-list" aria-label="Tools used">
-                        {project.cardTools.map((tool) => (
-                          <li key={tool} className="tool-tag">
-                            {tool}
-                          </li>
-                        ))}
-                      </ul>
+                      <p className="case-row__tools-line">
+                        {project.cardTools.join(" · ")}
+                      </p>
 
                       <p className="case-row__summary">{project.cardSummary}</p>
-                    </div>
 
-                    <div className="case-row__side">
-                      <div className="case-row__metric">
-                        <AnimatedMetric
-                          value={project.headlineMetric.value}
-                          className="case-row__figure"
-                        />
-                        <span className="case-row__metric-label">
-                          {project.headlineMetric.label}
-                        </span>
-                        <span className="case-row__metric-ctx">
-                          {project.headlineMetric.context}
-                        </span>
+                      <div className="case-row__footer">
+                        <div className="case-row__metric">
+                          <span className="case-row__figure">
+                            {project.headlineMetric.value}
+                          </span>
+                          <span className="case-row__metric-label">
+                            {project.headlineMetric.label}
+                          </span>
+                          <span className="case-row__metric-ctx">
+                            {project.headlineMetric.context}
+                          </span>
+                        </div>
+
+                        <Link
+                          href={`/projects/${project.slug}`}
+                          className="case-row__cta"
+                        >
+                          <span>{ui.sections.viewDetails}</span>
+                          <ArrowRight
+                            size={15}
+                            className="btn__arrow"
+                            aria-hidden="true"
+                          />
+                        </Link>
                       </div>
-
-                      <Link
-                        href={`/projects/${project.slug}`}
-                        className="btn btn--compact btn--detail"
-                      >
-                        <span>{ui.sections.viewDetails}</span>
-                        <ArrowRight
-                          size={15}
-                          className="btn__arrow"
-                          aria-hidden="true"
-                        />
-                      </Link>
                     </div>
                   </article>
                 </Reveal>
@@ -188,7 +218,7 @@ export function HomePageClient() {
         {/* Section 3: Work Experience */}
         <section
           id="experience"
-          className="section section--gap-std section--ruled section--tinted"
+          className="section section--gap-std section--ruled section--white"
           aria-labelledby="experience-heading"
         >
           <div className="container rows-layout">
@@ -201,7 +231,7 @@ export function HomePageClient() {
 
             <div className="rows-layout__list">
               {experiences.map((exp, idx) => (
-                <Reveal key={exp.role} delay={idx * 60}>
+                <Reveal key={exp.role} delay={idx * 45}>
                   <div className="record-row">
                     <div className="record-row__meta">
                       <span className="record-row__period">{exp.period}</span>
@@ -228,7 +258,7 @@ export function HomePageClient() {
         {/* Section 4: Education */}
         <section
           id="education"
-          className="section section--gap-s section--ruled section--dotgrid"
+          className="section section--gap-s section--ruled section--paper"
           aria-labelledby="education-heading"
         >
           <div className="container rows-layout">
@@ -241,7 +271,7 @@ export function HomePageClient() {
 
             <div className="rows-layout__list">
               {education.map((edu, idx) => (
-                <Reveal key={edu.institution} delay={idx * 60}>
+                <Reveal key={edu.institution} delay={idx * 45}>
                   <div className="record-row">
                     <div className="record-row__meta">
                       <span className="record-row__period">{edu.period}</span>
@@ -261,7 +291,7 @@ export function HomePageClient() {
         {/* Section 5: Honors */}
         <section
           id="honors"
-          className="section section--gap-s section--pb section--tinted"
+          className="section section--gap-s section--ruled section--white"
           aria-labelledby="honors-heading"
         >
           <div className="container rows-layout">
@@ -293,27 +323,25 @@ export function HomePageClient() {
           </div>
         </section>
 
-        {/* Section 6: Technical Skills */}
+        {/* Section 6: Technical Skills (Cohesive Sunlit Warm-Stone Band) */}
         <section
           id="skills"
-          className="band band--ink"
+          className="section section--gap-s section--ruled section--stone"
           aria-labelledby="skills-heading"
         >
-          <div className="container">
-            <Reveal>
-              <div className="section-head section-head--split band__head">
-                <h2 id="skills-heading" className="band__title">
-                  {ui.sections.skillsTitle}
-                </h2>
-                <p className="band__lead">{ui.sections.skillsLead}</p>
-              </div>
-            </Reveal>
+          <div className="container rows-layout">
+            <div className="rows-layout__head">
+              <Reveal>
+                <h2 id="skills-heading">{ui.sections.skillsTitle}</h2>
+                <p className="lead">{ui.sections.skillsLead}</p>
+              </Reveal>
+            </div>
 
-            <dl className="spec-list">
+            <dl className="skills-list">
               {skillGroups.map((group) => (
-                <div key={group.category} className="spec-row">
-                  <dt className="spec-row__term">{group.category}</dt>
-                  <dd className="spec-row__def">{group.items}</dd>
+                <div key={group.category} className="skills-row">
+                  <dt className="skills-row__term">{group.category}</dt>
+                  <dd className="skills-row__def">{group.items}</dd>
                 </div>
               ))}
             </dl>
@@ -323,7 +351,7 @@ export function HomePageClient() {
         {/* Section 7: Certifications */}
         <section
           id="certifications"
-          className="section section--gap-std section--dotgrid"
+          className="section section--gap-std section--ruled section--paper"
           aria-labelledby="certifications-heading"
         >
           <div className="container">
@@ -336,7 +364,7 @@ export function HomePageClient() {
               </div>
             </Reveal>
 
-            <Reveal delay={60}>
+            <Reveal delay={40}>
               <div className="cert-sheet">
                 <table className="cert-table">
                   <thead>
@@ -362,7 +390,8 @@ export function HomePageClient() {
                             rel="noopener noreferrer"
                             className="cert-table__link"
                           >
-                            {ui.sections.verify}
+                            <span>{ui.sections.verify}</span>
+                            <ArrowUpRight size={14} aria-hidden="true" />
                           </a>
                         </td>
                       </tr>
