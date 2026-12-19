@@ -1,0 +1,6 @@
+customerID,Gender,SeniorCitizen,Partner,Dependents,Tenure,Contract,PaperlessBilling,PaymentMethod,MonthlyCharges,TotalCharges
+2786-GCDPI,Female,1.0,No,No,50.0,Month-to-month,Yes,Electronic check,104.95,5222.35
+3882-IYOIJ,Female,0.0,Yes,Yes,60.0,Two year,No,Credit card (automatic),115.25,6758.45
+2761-OCIAX,Male,1.0,No,No,2.0,Month-to-month,Yes,Electronic check,74.7,165.4
+0580-PIQHM,Female,0.0,Yes,Yes,41.0,One year,Yes,Bank transfer (automatic),101.6,3930.55
+0164-APGRB,Female,0.0,No,No,72.0,Two year,Yes,Electronic check,114.9,8496.7

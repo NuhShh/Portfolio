@@ -14,7 +14,7 @@ interface PipelineVideoProps {
   mp4: string;
   poster: string;
   title: string;
-  caption: string;
+  caption?: string;
   stages?: PipelineStageItem[];
   children?: React.ReactNode;
 }
@@ -46,7 +46,6 @@ export function PipelineVideo({
   mp4,
   poster,
   title,
-  caption,
   stages = [],
   children,
 }: PipelineVideoProps) {
@@ -217,10 +216,6 @@ export function PipelineVideo({
           </div>
         </div>
       </div>
-
-      <figcaption className="pipeline-film__caption pipeline-film__caption--hero">
-        {caption}
-      </figcaption>
     </figure>
   );
 

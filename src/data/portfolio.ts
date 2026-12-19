@@ -150,7 +150,7 @@ export const PROFILE = {
   },
   heroHeadline: "Nuh Priyonggo",
   heroSentence:
-    "I am an Informatics graduate who builds data analytics, machine learning, and LLM projects in Python and SQL. My work covers churn prediction, image classification, compressed NLP models, and RAG evaluation. Previously, I built a clinical web app and hospital KPI dashboard at RS Panti Wilasa Dr. Cipto, and I now produce AI-assisted healthcare content.",
+    "I'm an Informatics graduate working in data science and machine learning with Python and SQL. My projects cover statistical analysis, predictive and classification models, recommendation systems, and LLM/RAG workflows. Previously, I interned at RS Panti Wilasa Dr. Cipto, where I validated clinical data and built a web app and KPI dashboard for the hospital. Right now, I produce AI-assisted healthcare content while looking for a Data Scientist role where I can build and deploy models.",
   aboutSummary:
     "Informatics graduate from Telkom University (GPA 3.85/4.00) working on data science, statistical modeling, and machine learning evaluation.",
 };
@@ -186,8 +186,9 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Built a churn prediction pipeline to flag at-risk subscribers early. After pruning collinear features with VIF and balancing training folds with SMOTE, tuning Random Forest for Recall across 200 Optuna trials lifted churn recall from 55.90% to 71.18% on validation and held at 71.43% on the unseen test set.",
     headlineMetric: {
       value: "71.43%",
-      label: "Test set recall",
-      context: "Up from 55.90% baseline recall (+27.33% relative gain)",
+      label: "At-risk subscribers caught",
+      context:
+        "Catches 44 more canceling customers per ~1,100 accounts (up from 55.90% baseline) so retention teams can intervene early",
     },
     switcherChart: {
       title: "Baseline vs. Optuna-tuned Random Forest (validation set)",
@@ -391,8 +392,9 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Built and tested five custom CNN architectures from scratch to classify 75 butterfly species without heavy pretrained models. Adding regularization, online augmentation, deeper pooling, and He initialization lifted validation accuracy from 54.00% to 74.92% while shrinking parameters by 36.6%.",
     headlineMetric: {
       value: "74.92%",
-      label: "75-class val accuracy",
-      context: "Up from 54.00% baseline with 36.6% fewer parameters (5.39M vs 8.50M)",
+      label: "Accuracy across 75 species",
+      context:
+        "Cuts manual photo sorting (up from 54.00%) while shrinking model size 36.6% to run offline without cloud API fees",
     },
     switcherChart: {
       title: "Custom CNN progression across 50 epochs (75 butterfly species)",
@@ -620,8 +622,9 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Full 268 MB FP32 Transformer checkpoints are too heavy and slow for many CPU servers and edge devices. I fine-tuned DistilBERT with LoRA on 1.09% of its parameters, fixed input truncation to lift test F1 from 0.8419 to 0.8819, and quantized the merged model to ONNX INT8, cutting size 3.98x (to 67.4 MB) and single-thread CPU latency by 31.7%.",
     headlineMetric: {
       value: "3.98x",
-      label: "Model size compression",
-      context: "268.0 MB FP32 to 67.4 MB INT8 with 0.8819 test F1 and 31.7% faster CPU inference",
+      label: "Smaller for standard CPU servers",
+      context:
+        "Shrank from 268 MB to 67.4 MB and runs 31.7% faster on CPUs (0.8819 F1), cutting hosting costs without a GPU",
     },
     switcherChart: {
       title: "CPU edge benchmark: PyTorch FP32 vs. ONNX FP32 vs. ONNX INT8",
@@ -861,8 +864,9 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Built a RAG documentation assistant over 16 Hugging Face Transformers pages and evaluated it on a 30-question RAGAS benchmark. One-variable experiments showed that pairing top-k 6 retrieval with strict context grounding lifted Faithfulness from 0.689 to 0.975 and Context Recall from 0.440 to 0.580, while measuring the exact refusal rate and LLM-judge variance.",
     headlineMetric: {
       value: "0.975",
-      label: "Faithfulness score",
-      context: "Up from 0.689 baseline (+0.285), with Context Recall up from 0.440 to 0.580",
+      label: "Grounded answer accuracy",
+      context:
+        "Up from 0.689, so the bot stops inventing fake API code and refuses cleanly when docs lack an answer",
     },
     switcherChart: {
       title: "RAGAS evaluation: baseline vs. top-k 6 + grounded prompt",

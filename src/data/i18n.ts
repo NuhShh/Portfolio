@@ -42,6 +42,8 @@ export interface UiCopy {
     projectsTitle: string;
     projectsLead: string;
     viewDetails: string;
+    liveDemoBadge: string;
+    tryLiveDemo: string;
     experienceTitle: string;
     experienceLead: string;
     educationTitle: string;
@@ -116,6 +118,8 @@ export const UI_COPY: Record<Language, UiCopy> = {
       projectsLead:
         "Four projects with baseline comparisons: churn prediction, image classification, CPU NLP deployment, and RAG evaluation.",
       viewDetails: "View details",
+      liveDemoBadge: "Live CSV predictor",
+      tryLiveDemo: "Try live demo",
       experienceTitle: "Work experience",
       experienceLead:
         "Hospital web systems, clinical data validation, and healthcare education content.",
@@ -193,6 +197,8 @@ export const UI_COPY: Record<Language, UiCopy> = {
       projectsLead:
         "Empat proyek lengkap dengan perbandingan baseline: prediksi churn, klasifikasi gambar, model NLP di CPU, dan evaluasi RAG.",
       viewDetails: "Lihat detail",
+      liveDemoBadge: "Demo prediksi CSV",
+      tryLiveDemo: "Coba prediksi",
       experienceTitle: "Pengalaman kerja",
       experienceLead:
         "Sistem web rumah sakit, validasi data klinis, dan konten edukasi kesehatan.",
@@ -248,7 +254,7 @@ const PROFILE_ID = {
   ...PROFILE,
   location: "Semarang, Jawa Tengah, Indonesia",
   heroSentence:
-    "Saya lulusan Informatika yang membangun proyek analitik data, machine learning, dan LLM dengan Python dan SQL. Proyek saya mencakup prediksi churn, klasifikasi gambar, kompresi model NLP, dan evaluasi RAG. Sebelumnya, saya membangun aplikasi web klinis dan dashboard KPI di RS Panti Wilasa Dr. Cipto, dan kini memproduksi konten edukasi kesehatan berbantuan AI.",
+    "Saya lulusan Informatika yang fokus pada data science dan machine learning dengan Python dan SQL. Proyek yang saya kerjakan mencakup analisis statistik, model prediktif dan klasifikasi, sistem rekomendasi, hingga LLM dan RAG. Sebelumnya, saat magang di RS Panti Wilasa Dr. Cipto, saya memvalidasi data klinis sekaligus membangun aplikasi web dan dashboard KPI untuk rumah sakit. Saat ini saya sedang memproduksi konten edukasi kesehatan berbantuan AI sambil mencari peran Data Scientist untuk membangun dan menerapkan model.",
 };
 
 const EXPERIENCES_ID: ExperienceItem[] = [
@@ -339,8 +345,9 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
       "Saya membangun model prediksi churn untuk menandai pelanggan yang berisiko berhenti berlangganan lebih awal. Menyeimbangkan data latih dengan SMOTE dan menyetel hyperparameter Random Forest lewat 200 percobaan Optuna menaikkan recall churn dari 55.90% ke 71.43% pada data uji baru.",
     headlineMetric: {
       value: "71.43%",
-      label: "Recall data uji",
-      context: "Naik dari baseline 55.90% (+27.33% lebih tinggi)",
+      label: "Pelanggan churn terdeteksi",
+      context:
+        "Menangkap 44 pelanggan berisiko lebih banyak per ~1.100 akun (dari baseline 55.90%) agar tim retensi bisa bertindak lebih awal",
     },
     switcherChart: {
       ...PROJECTS[0].switcherChart,
@@ -497,9 +504,9 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
       "Saya melatih custom CNN dengan TensorFlow/Keras dari nol untuk mengenali 75 spesies kupu-kupu dari 6.499 foto. Penambahan augmentasi, regularisasi L2, pooling lebih dalam, dan He initialization menaikkan akurasi validasi dari 54.00% ke 74.92% sambil memangkas parameter model 36.6% (dari 8.50M ke 5.39M).",
     headlineMetric: {
       value: "74.92%",
-      label: "Akurasi validasi 75 kelas",
+      label: "Akurasi di 75 spesies",
       context:
-        "Naik dari baseline 54.00% dengan 36.6% lebih sedikit parameter (5.39M vs 8.50M)",
+        "Mengurangi sortir foto manual (dari 54.00%) sekaligus mengecilkan model 36.6% agar bisa berjalan offline tanpa biaya API cloud",
     },
     switcherChart: {
       ...PROJECTS[1].switcherChart,
@@ -679,9 +686,9 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
       "Saya melakukan fine-tuning DistilBERT pada ulasan IMDb dengan LoRA (1.09% parameter) lalu mengompresinya ke ONNX INT8 untuk CPU. Menaikkan batas panjang ulasan dari 128 ke 256 token mengangkat test F1 dari 0.8419 ke 0.8819, sedangkan kuantisasi INT8 mengecilkan model 3.98x (jadi 67.4 MB) dan memangkas latensi CPU 31.7%.",
     headlineMetric: {
       value: "3.98x",
-      label: "Kompresi ukuran model",
+      label: "Lebih ringan untuk server CPU",
       context:
-        "Dari 268.0 MB FP32 menjadi 67.4 MB INT8 dengan 0.8819 test F1 dan CPU 31.7% lebih cepat",
+        "Susut dari 268 MB ke 67.4 MB dan 31.7% lebih cepat di CPU biasa (0.8819 F1), menghemat biaya server tanpa GPU",
     },
     switcherChart: {
       ...PROJECTS[2].switcherChart,
@@ -859,9 +866,9 @@ const PROJECTS_ID: ProjectCaseStudy[] = [
       "Saya membangun asisten dokumentasi LangChain RAG dari 16 halaman dokumen Hugging Face Transformers dan mengujinya pada 30 pertanyaan dengan RAGAS. Memperluas pencarian dari top-k 3 ke 6 dan mengunci jawaban pada konteks menaikkan Faithfulness dari 0.689 ke 0.975, sehingga asisten berhenti mengarang saat jawaban tidak ada di dokumen.",
     headlineMetric: {
       value: "0.975",
-      label: "Skor Faithfulness",
+      label: "Akurasi jawaban sesuai dokumen",
       context:
-        "Naik dari baseline 0.689 (+0.285), dengan Context Recall naik dari 0.440 ke 0.580",
+        "Naik dari 0.689, mencegah bot mengarang kode API palsu dan menolak jujur saat info tidak ada di dokumen",
     },
     switcherChart: {
       ...PROJECTS[3].switcherChart,

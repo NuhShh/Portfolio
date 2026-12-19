@@ -6,10 +6,10 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { LetterFooter, Masthead } from "@/components/Chrome";
 import {
   AlmanacGroupedBarChart,
-  AlmanacSeriesBarChart,
   ConfusionMatrixBlock,
 } from "@/components/AlmanacCharts";
 import { PipelineVideo } from "@/components/PipelineVideo";
+import { ChurnPredictorDemo } from "@/components/ChurnPredictorDemo";
 import { Reveal } from "@/components/Reveal";
 import { useLanguage } from "@/components/LanguageProvider";
 import { getPortfolioContent } from "@/data/i18n";
@@ -48,7 +48,6 @@ export function ProjectDetailClient({ slug }: { slug: string }) {
               mp4={project.animation.mp4}
               poster={project.animation.poster}
               title={project.animation.title}
-              caption={project.animation.caption}
               stages={project.pipeline.stages}
             >
               <h1
@@ -61,26 +60,25 @@ export function ProjectDetailClient({ slug }: { slug: string }) {
                 {project.cardSummary}
               </p>
 
-              <div className="case-hero__statbox case-hero__statbox--inline hero-enter hero-enter--4">
-                <span className="case-hero__stat-val">
-                  {project.headlineMetric.value}
-                </span>
-                <div className="case-hero__stat-meta">
+              <div className="case-hero__statbox hero-enter hero-enter--4">
+                <div className="case-hero__stat-top">
+                  <span className="case-hero__stat-val">
+                    {project.headlineMetric.value}
+                  </span>
                   <span className="case-hero__stat-label">
                     {project.headlineMetric.label}
                   </span>
-                  <span className="case-hero__stat-ctx">
-                    {project.headlineMetric.context}
-                  </span>
                 </div>
+                <span className="case-hero__stat-ctx">
+                  {project.headlineMetric.context}
+                </span>
               </div>
-
-              <p className="case-hero__tools-line hero-enter hero-enter--4">
-                {project.tools.join(" · ")}
-              </p>
             </PipelineVideo>
           </div>
         </section>
+
+        {/* 2. Live Interactive CSV Predictor (Churn Project Only) */}
+        {project.slug === "customer-churn-prediction" && <ChurnPredictorDemo />}
 
         {/* 3. Problem & Dataset */}
         <section
@@ -111,14 +109,6 @@ export function ProjectDetailClient({ slug }: { slug: string }) {
                     </div>
                   ))}
                 </div>
-              </Reveal>
-
-              <Reveal delay={90}>
-                <ul className="detail-list">
-                  {project.dataset.qualitySteps.slice(0, 3).map((step) => (
-                    <li key={step}>{step}</li>
-                  ))}
-                </ul>
               </Reveal>
             </div>
           </div>
@@ -185,17 +175,9 @@ export function ProjectDetailClient({ slug }: { slug: string }) {
 
                 <AlmanacGroupedBarChart {...project.switcherChart} />
 
-                {project.experiments.confusionMatrix ? (
+                {project.experiments.confusionMatrix && (
                   <ConfusionMatrixBlock
                     data={project.experiments.confusionMatrix}
-                  />
-                ) : (
-                  <AlmanacSeriesBarChart
-                    title={project.experiments.chartTitle}
-                    subtitle={project.experiments.chartSubtitle}
-                    unit={project.experiments.chartUnit}
-                    maxValue={project.experiments.chartMax}
-                    points={project.experiments.chartPoints}
                   />
                 )}
               </div>
@@ -212,40 +194,21 @@ export function ProjectDetailClient({ slug }: { slug: string }) {
             <div className="detail-grid__head">
               <Reveal>
                 <h2 id="conclusion-heading">{t.conclusionTitle}</h2>
-                <p>{t.conclusionLead}</p>
               </Reveal>
             </div>
 
             <div className="detail-grid__body">
               <Reveal>
-                <div className="stat-strip">
-                  {project.finalResult.keyNumbers.map((k) => (
-                    <div key={k.label} className="stat-strip__cell">
-                      <span className="stat-strip__val">{k.value}</span>
-                      <span className="stat-strip__label">{k.label}</span>
-                      <span className="stat-strip__delta">{k.delta}</span>
-                    </div>
-                  ))}
-                </div>
-              </Reveal>
-
-              <Reveal delay={50}>
                 <p className="detail-prose">
                   {project.conclusion.businessImpact}
                 </p>
               </Reveal>
 
-              <Reveal delay={90}>
-                <ul className="detail-list">
-                  <li>
-                    <strong>{t.keyTradeOff}</strong>{" "}
-                    {project.conclusion.tradeOffs[0]}
-                  </li>
-                  <li>
-                    <strong>{t.scopeNote}</strong>{" "}
-                    {project.conclusion.limitations[0]}
-                  </li>
-                </ul>
+              <Reveal delay={50}>
+                <p className="detail-prose">
+                  <strong>{t.keyTradeOff}</strong>{" "}
+                  {project.conclusion.tradeOffs[0]}
+                </p>
               </Reveal>
             </div>
           </div>

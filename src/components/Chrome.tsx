@@ -183,58 +183,62 @@ export function LetterFooter() {
 
   return (
     <footer id="contact" className="footer">
-      <div className="container footer__inner">
-        <div className="footer__close">
-          <h2 className="footer__heading">{t.contactHeading}</h2>
-          <p className="footer__note">{t.contactNote}</p>
-        </div>
+      <div className="container">
+        <div className="footer__panel">
+          <div className="footer__inner">
+            <div className="footer__close">
+              <h2 className="footer__heading">{t.contactHeading}</h2>
+              <p className="footer__note">{t.contactNote}</p>
+            </div>
 
-        <dl className="footer__contacts">
-          <div className="footer__contact-row">
-            <dt>{t.emailLabel}</dt>
-            <dd className="footer__contact-value">
-              <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
-              <CopyEmailButton email={PROFILE.email} variant="inline" />
-            </dd>
+            <dl className="footer__contacts">
+              <div className="footer__contact-row">
+                <dt>{t.emailLabel}</dt>
+                <dd className="footer__contact-value">
+                  <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
+                  <CopyEmailButton email={PROFILE.email} variant="inline" />
+                </dd>
+              </div>
+              <div className="footer__contact-row">
+                <dt>{t.phoneLabel}</dt>
+                <dd>
+                  <a
+                    href={PROFILE.phoneHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="num"
+                  >
+                    {PROFILE.phoneDisplay}
+                  </a>
+                </dd>
+              </div>
+              <div className="footer__contact-row">
+                <dt>LinkedIn</dt>
+                <dd>
+                  <a
+                    href={PROFILE.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    linkedin.com/in/nuh-priyonggo
+                  </a>
+                </dd>
+              </div>
+              <div className="footer__contact-row">
+                <dt>GitHub</dt>
+                <dd>
+                  <a
+                    href={PROFILE.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    github.com/NuhShh
+                  </a>
+                </dd>
+              </div>
+            </dl>
           </div>
-          <div className="footer__contact-row">
-            <dt>{t.phoneLabel}</dt>
-            <dd>
-              <a
-                href={PROFILE.phoneHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="num"
-              >
-                {PROFILE.phoneDisplay}
-              </a>
-            </dd>
-          </div>
-          <div className="footer__contact-row">
-            <dt>LinkedIn</dt>
-            <dd>
-              <a
-                href={PROFILE.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                linkedin.com/in/nuh-priyonggo
-              </a>
-            </dd>
-          </div>
-          <div className="footer__contact-row">
-            <dt>GitHub</dt>
-            <dd>
-              <a
-                href={PROFILE.github}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                github.com/NuhShh
-              </a>
-            </dd>
-          </div>
-        </dl>
+        </div>
 
         <div className="footer__colophon">
           <span>Nuh Priyonggo, Semarang</span>

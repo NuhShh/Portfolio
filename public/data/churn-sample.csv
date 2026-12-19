@@ -1,0 +1,26 @@
+customerID,Gender,SeniorCitizen,Partner,Dependents,Tenure,Contract,PaperlessBilling,PaymentMethod,MonthlyCharges,TotalCharges,Churn
+2786-GCDPI,Female,1.0,No,No,50.0,Month-to-month,Yes,Electronic check,104.95,5222.35,No
+3882-IYOIJ,Female,0.0,Yes,Yes,60.0,Two year,No,Credit card (automatic),115.25,6758.45,No
+2761-OCIAX,Male,1.0,No,No,2.0,Month-to-month,Yes,Electronic check,74.7,165.4,Yes
+0580-PIQHM,Female,0.0,Yes,Yes,41.0,One year,Yes,Bank transfer (automatic),101.6,3930.55,No
+0164-APGRB,Female,0.0,No,No,72.0,Two year,Yes,Electronic check,114.9,8496.7,No
+5712-VBOXD,Female,0.0,No,No,4.0,Month-to-month,Yes,Credit card (automatic),20.15,68.45,No
+8108-UXRQN,Female,0.0,Yes,Yes,11.0,Month-to-month,No,Electronic check,50.55,565.35,No
+0516-WJVXC,Female,0.0,No,No,5.0,Month-to-month,No,Electronic check,54.2,308.25,Yes
+1360-XFJMR,Female,0.0,Yes,No,67.0,One year,Yes,Credit card (automatic),109.7,7344.45,No
+6289-CPNLD,Male,0.0,Yes,Yes,33.0,One year,Yes,Mailed check,73.9,2405.05,Yes
+1450-GALXR,Female,0.0,No,No,10.0,Month-to-month,Yes,Electronic check,98.5,1058.25,Yes
+4065-JJAVA,Female,0.0,No,No,1.0,Month-to-month,No,Electronic check,49.5,49.5,No
+0052-YNYOT,Female,0.0,No,No,67.0,One year,No,Electronic check,20.55,1343.4,No
+2495-INZWQ,Male,0.0,No,No,4.0,Month-to-month,Yes,Electronic check,44.55,174.3,Yes
+2933-FILNV,Female,0.0,Yes,Yes,2.0,Month-to-month,Yes,Mailed check,24.4,36.55,Yes
+8180-AKMJV,Female,0.0,No,No,1.0,Month-to-month,Yes,Credit card (automatic),44.55,44.55,No
+3016-KSVCP,Male,0.0,Yes,No,29.0,Month-to-month,No,Mailed check,33.75,1009.25,No
+9873-MNDKV,Female,0.0,No,No,11.0,Month-to-month,Yes,Mailed check,44.65,472.25,No
+2792-LSHWX,Female,0.0,No,No,1.0,Month-to-month,Yes,Mailed check,83.4,83.4,No
+4118-CEVPF,Female,1.0,No,No,35.0,One year,Yes,Bank transfer (automatic),110.8,3836.3,No
+1926-QUZNN,Female,0.0,Yes,No,72.0,Two year,Yes,Bank transfer (automatic),25.25,1841.2,No
+9350-ZXYJC,Female,0.0,No,No,4.0,Two year,Yes,Credit card (automatic),25.3,116.95,No
+7055-HNEOJ,Male,0.0,Yes,No,3.0,Month-to-month,Yes,Mailed check,55.8,154.55,No
+2108-GLPQB,Male,0.0,Yes,No,25.0,Month-to-month,No,Credit card (automatic),55.55,1405.3,No
+5204-QZXPU,Male,0.0,No,No,19.0,Month-to-month,Yes,Electronic check,39.65,733.35,Yes
